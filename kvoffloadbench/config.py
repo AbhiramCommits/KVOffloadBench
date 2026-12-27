@@ -572,11 +572,15 @@ def load_sweep(path: str | Path) -> list[RunConfig]:
     axis_values: dict[str, list[tuple[Any, str]]] = {
         axis: _axis_values(value, axis) for axis, value in axes_raw.items()
     }
-    for chain_name, chain in chains_raw.items():
-        if not isinstance(chain, list) or not chain:
-            raise ConfigError(f"chains.{chain_name} must be a non-empty list of tiers")
-
     engine = _build_engine(raw.get("engine"), "engine")
+
+    for chain_name, chain in chains_raw.items():
+        if not isinstance(chain, list) or (not chain and engine.mode != "real"):
+            raise ConfigError(
+                f"chains.{chain_name} must be a list of tiers; only mode 'real' allows an "
+                "empty one (vLLM with its GPU cache and nothing else)"
+            )
+
     slo = _build_slo(raw.get("slo"), "slo")
     workload_defaults = raw.get("workload_defaults") or {}
     if not isinstance(workload_defaults, dict):

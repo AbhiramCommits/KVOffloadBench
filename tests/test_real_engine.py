@@ -90,10 +90,13 @@ def test_real_and_emulated_sweeps_cover_the_same_cells() -> None:
         {(r.tier_chain, r.capacity_label, r.workload.trace, r.workload.request_rate, r.workload.context_tokens) for r in runs}
         for runs in sweeps
     ]
-    assert cells[0] == cells[1] == cells[2]
+    # The real sweep also has 12 runs without any offload tier.
+    alone = {c for c in cells[1] if c[0] == "gpu_only"}
+    assert len(alone) == 12
+    assert cells[0] == cells[1] - alone == cells[2]
     assert {r.engine.mode for r in sweeps[1]} == {"real"}
     # One engine start per tier layout, not per cell.
-    assert len({engine_key(r) for r in sweeps[1]}) == 7
+    assert len({engine_key(r) for r in sweeps[1]}) == 8
 
 
 def test_token_comparison_finds_the_first_difference() -> None:

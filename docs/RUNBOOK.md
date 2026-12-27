@@ -6,7 +6,7 @@ An NVIDIA L4 (24 GB) with the `vllm/vllm-openai:v0.36.0` image. Any 24 GB CUDA G
 
 ```bash
 apt-get install -y redis-server
-pip install -e ".[gpu]"               # vllm 0.36.0 and lmcache 0.5.9
+pip install -e ".[gpu]"               # vllm 0.36.0 and lmcache 0.6.0rc2 (0.5.9 fails with this vllm)
 
 kvoffloadbench validate-real          # does reloaded KV give the same tokens?
 kvoffloadbench calibrate-real         # prefill and decode speed for the emulator

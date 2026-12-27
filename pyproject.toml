@@ -33,7 +33,7 @@ dependencies = [
 [project.optional-dependencies]
 gpu = [
   "vllm==0.36.0",
-  "lmcache[nixl]==0.5.9",
+  "lmcache[nixl]==0.6.0rc2",
 ]
 dev = [
   "pytest>=8.0",

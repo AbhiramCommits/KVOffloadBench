@@ -32,6 +32,7 @@ workload_defaults:
   seed: 2024
 
 chains:
+  gpu_only: []                    # vLLM's own prefix cache, no LMCache
   dram_only:
     - kind: dram
       capacity_mib: "${kv_cache_capacity_mib}"
@@ -64,7 +65,7 @@ chains:
         target_capacity_mib: 9560
 
 axes:
-  tier_chain: [dram_only, dram_nvme, dram_nvme_remote_tcp]
+  tier_chain: [gpu_only, dram_only, dram_nvme, dram_nvme_remote_tcp]
   request_rate: [1, 2, 4, 8]
   context_tokens: [4096, 16384, 32768]
   kv_cache_capacity_mib:
@@ -94,3 +95,10 @@ include:
     context_tokens: [4096, 32768]
     kv_cache_capacity_mib: [medium]
     trace: [agent_react, shared_prefix_rag]
+
+  # 12 runs: no offload at all, to see whether the tiers help.
+  - tier_chain: [gpu_only]
+    request_rate: [1, 2, 4, 8]
+    context_tokens: [4096, 16384, 32768]
+    kv_cache_capacity_mib: [medium]
+    trace: [longctx_multiturn]
