@@ -1,0 +1,187 @@
+{
+  "active_tiers": [
+    "dram"
+  ],
+  "engine": {
+    "blocks_offloaded": 0,
+    "blocks_restored": 0,
+    "bytes_offloaded": 0,
+    "bytes_restored": 0,
+    "calibration": {
+      "calibration_id": "20261227T181429Z",
+      "decode_ms_per_token": 14.7940815,
+      "device": "cuda",
+      "engine": "vllm",
+      "gpus": [
+        {
+          "compute_capability": "8.9",
+          "index": 0,
+          "name": "NVIDIA L4",
+          "total_memory_bytes": 23661248512
+        }
+      ],
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "notes": "Single requests on an idle vLLM engine. prefill_ms_per_token is the slope of median TTFT over prompt length; decode_ms_per_token is the median token gap.",
+      "prefill_ms_per_token": 0.11003112818431067,
+      "repeats": 5,
+      "ttft_ms_by_prompt_tokens": {
+        "16384": 1363.0062590236776,
+        "2048": 126.72644795384258,
+        "30000": 3166.028006002307,
+        "8192": 578.9171070209704
+      }
+    },
+    "decode_blocks_put": 151,
+    "decode_compute_s": 40.239901679999576,
+    "engine": "emulated",
+    "mode": "emulated",
+    "mode_selection_reason": "engine.mode='emulated' requested; tier I/O remains real",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "model_shape": {
+      "block_tokens": 16,
+      "bytes_per_block": 458752,
+      "bytes_per_token": 28672,
+      "dtype": "bfloat16",
+      "head_dim": 128,
+      "kv_heads": 2,
+      "layers": 28,
+      "tensor_parallel": 1
+    },
+    "prefill_compute_s": 12.506578153941483,
+    "prefix_cache_hit_rate": 0.7788706966320115,
+    "prompt_blocks_hit": 25022,
+    "prompt_blocks_looked_up": 32126,
+    "prompt_blocks_missed": 7104,
+    "requests": 116,
+    "restored_bytes": 11478892544,
+    "storage_io_s": 7.667405132999998,
+    "store": {
+      "counters": {
+        "drops": 0,
+        "gets": 32126,
+        "lookup_hits": 0,
+        "lookup_misses": 0,
+        "lookup_restore_bytes": 0,
+        "lookup_restore_seconds": 0.0,
+        "lookups": 0,
+        "offload_bytes": 0,
+        "offload_ops": 0,
+        "promotion_skips": 0,
+        "promotions": 0,
+        "puts": 7255,
+        "restore_bytes": 0,
+        "restore_ops": 0,
+        "restore_seconds": 0.0
+      },
+      "hit_distribution": [
+        25022
+      ],
+      "name": "emulated_l4-dram_only-r8-c32768-kmedium-agent_react",
+      "resident_bytes": [
+        2505703424
+      ],
+      "tiers": [
+        {
+          "block_bytes": 524288,
+          "bytes_read": 11478892544,
+          "bytes_written": 3328245760,
+          "capacity_bytes": 2506096640,
+          "direct_io_requested": true,
+          "errors": 0,
+          "evictions": 2582,
+          "gets": 32126,
+          "hit_rate": 0.7788706966320115,
+          "hits": 25022,
+          "io_mode": "pinned-dram",
+          "misses": 7104,
+          "puts": 7255,
+          "queue_depth": 8,
+          "read_latency_us": {
+            "count": 32126.0,
+            "max": 20341.592,
+            "mean": 68.60197447550271,
+            "p50": 33.961,
+            "p95": 113.6595,
+            "p99": 1237.732
+          },
+          "resident_bytes": 2505703424,
+          "tier": "dram",
+          "write_latency_us": {
+            "count": 7255.0,
+            "max": 5776.516,
+            "mean": 290.6324905582357,
+            "p50": 264.68,
+            "p95": 479.9009999999997,
+            "p99": 1711.5076400000003
+          }
+        }
+      ]
+    },
+    "tokens_generated": 2720
+  },
+  "requested_tiers": [
+    "dram"
+  ],
+  "store": {
+    "counters": {
+      "drops": 0,
+      "gets": 32126,
+      "lookup_hits": 0,
+      "lookup_misses": 0,
+      "lookup_restore_bytes": 0,
+      "lookup_restore_seconds": 0.0,
+      "lookups": 0,
+      "offload_bytes": 0,
+      "offload_ops": 0,
+      "promotion_skips": 0,
+      "promotions": 0,
+      "puts": 7255,
+      "restore_bytes": 0,
+      "restore_ops": 0,
+      "restore_seconds": 0.0
+    },
+    "hit_distribution": [
+      25022
+    ],
+    "name": "emulated_l4-dram_only-r8-c32768-kmedium-agent_react",
+    "resident_bytes": [
+      2505703424
+    ],
+    "tiers": [
+      {
+        "block_bytes": 524288,
+        "bytes_read": 11478892544,
+        "bytes_written": 3328245760,
+        "capacity_bytes": 2506096640,
+        "direct_io_requested": true,
+        "errors": 0,
+        "evictions": 2582,
+        "gets": 32126,
+        "hit_rate": 0.7788706966320115,
+        "hits": 25022,
+        "io_mode": "pinned-dram",
+        "misses": 7104,
+        "puts": 7255,
+        "queue_depth": 8,
+        "read_latency_us": {
+          "count": 32126.0,
+          "max": 20341.592,
+          "mean": 68.60197447550271,
+          "p50": 33.961,
+          "p95": 113.6595,
+          "p99": 1237.732
+        },
+        "resident_bytes": 2505703424,
+        "tier": "dram",
+        "write_latency_us": {
+          "count": 7255.0,
+          "max": 5776.516,
+          "mean": 290.6324905582357,
+          "p50": 264.68,
+          "p95": 479.9009999999997,
+          "p99": 1711.5076400000003
+        }
+      }
+    ]
+  }
+}

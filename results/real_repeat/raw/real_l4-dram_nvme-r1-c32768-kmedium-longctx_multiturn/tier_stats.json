@@ -1,0 +1,146 @@
+{
+  "active_tiers": [
+    "dram",
+    "nvme"
+  ],
+  "engine": {
+    "cached_prompt_tokens": 202688,
+    "connector": "lmcache",
+    "engine": "vllm",
+    "lmcache_command": [
+      "lmcache",
+      "server",
+      "--host",
+      "localhost",
+      "--port",
+      "36423",
+      "--http-port",
+      "43715",
+      "--chunk-size",
+      "256",
+      "--l1-size-gb",
+      "2.33398",
+      "--l1-init-size-gb",
+      "3",
+      "--eviction-policy",
+      "LRU",
+      "--l2-adapter",
+      "{\"type\": \"fs_native\", \"base_path\": \"/work/repo/results/cache/lmcache/l2\", \"num_workers\": 8, \"num_read_workers\": 8, \"use_odirect\": true, \"max_capacity_gb\": 4.66796875, \"eviction\": {\"eviction_policy\": \"LRU\", \"trigger_watermark\": 0.8, \"eviction_ratio\": 0.2}}"
+    ],
+    "mode": "real",
+    "mode_selection_reason": "CUDA + vLLM available; LMCacheMPConnector, L2 via lmcache",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "model_shape": {
+      "block_tokens": 16,
+      "bytes_per_block": 458752,
+      "bytes_per_token": 28672,
+      "dtype": "bfloat16",
+      "head_dim": 128,
+      "kv_heads": 2,
+      "layers": 28,
+      "tensor_parallel": 1
+    },
+    "prefix_cache_hit_rate": 0.7733349612355778,
+    "prompt_tokens": 262096,
+    "requests": 15,
+    "store": {
+      "counters": {
+        "offload_bytes": 1732247552,
+        "offload_seconds": 0.13858643605755624,
+        "restore_bytes": 14680064,
+        "restore_seconds": 0.0027708543995660973
+      },
+      "hit_distribution": [
+        512,
+        0
+      ],
+      "l2_load_requests": {
+        "nvme": 0
+      },
+      "raw": {
+        "lmcache_mp_l0_l1_load_throughput_GB_per_second_count[('device', 'cuda:0'), ('engine_id', '4108114712633104689'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 2.0,
+        "lmcache_mp_l0_l1_load_throughput_GB_per_second_sum[('device', 'cuda:0'), ('engine_id', '4108114712633104689'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 10.596055860819558,
+        "lmcache_mp_l0_l1_store_throughput_GB_per_second_count[('device', 'cuda:0'), ('engine_id', '4108114712633104689'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 39.0,
+        "lmcache_mp_l0_l1_store_throughput_GB_per_second_sum[('device', 'cuda:0'), ('engine_id', '4108114712633104689'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 487.47667123745555,
+        "lmcache_mp_l1_chunk_reuse_gap_seconds_count[('l1_tag', '_default')]": 2.0,
+        "lmcache_mp_l1_chunk_reuse_gap_seconds_sum[('l1_tag', '_default')]": 0.07008790969848633,
+        "lmcache_mp_l1_eviction_loop_ticks_total[]": 17.0,
+        "lmcache_mp_l1_read_chunks_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn'), ('l1_tag', '_default')]": 238.0,
+        "lmcache_mp_l1_write_chunks_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn'), ('l1_tag', '_default')]": 236.0,
+        "lmcache_mp_l2_prefetch_lookup_objects_chunks_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn')]": 236.0,
+        "lmcache_mp_l2_prefetch_lookup_requests_total[]": 13.0,
+        "lmcache_mp_l2_store_completed_objects_chunks_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn')]": 236.0,
+        "lmcache_mp_l2_store_completed_requests_total[('l2_name', 'fs_native')]": 39.0,
+        "lmcache_mp_l2_store_submitted_objects_chunks_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn')]": 236.0,
+        "lmcache_mp_l2_store_submitted_requests_total[]": 39.0,
+        "lmcache_mp_l2_store_throughput_GB_per_second_count[('l2_name', 'fs_native')]": 39.0,
+        "lmcache_mp_l2_store_throughput_GB_per_second_sum[('l2_name', 'fs_native')]": 67.13147645155111,
+        "lmcache_mp_lookup_hit_l1_keys_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 2.0,
+        "lmcache_mp_lookup_hit_l1_tokens_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 512.0,
+        "lmcache_mp_lookup_hit_tokens_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 512.0,
+        "lmcache_mp_lookup_prompt_tokens_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 262096.0,
+        "lmcache_mp_lookup_request_hit_tokens_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 202688.0,
+        "lmcache_mp_lookup_requested_tokens_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 60928.0,
+        "lmcache_mp_lookups_requests_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 15.0,
+        "lmcache_mp_num_chunks_loaded_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct'), ('worker_id', '4108114712633104689')]": 2.0,
+        "lmcache_mp_num_finished_retrieves_total[('device', 'cuda:0')]": 2.0,
+        "lmcache_mp_num_finished_stores_total[('device', 'cuda:0')]": 39.0,
+        "lmcache_mp_num_submitted_retrieves_total[('device', 'cuda:0')]": 2.0,
+        "lmcache_mp_num_submitted_stores_total[('device', 'cuda:0')]": 39.0
+      },
+      "source": "LMCache /metrics, difference over the measured window"
+    },
+    "tokens_generated": 688
+  },
+  "requested_tiers": [
+    "dram",
+    "nvme"
+  ],
+  "store": {
+    "counters": {
+      "offload_bytes": 1732247552,
+      "offload_seconds": 0.13858643605755624,
+      "restore_bytes": 14680064,
+      "restore_seconds": 0.0027708543995660973
+    },
+    "hit_distribution": [
+      512,
+      0
+    ],
+    "l2_load_requests": {
+      "nvme": 0
+    },
+    "raw": {
+      "lmcache_mp_l0_l1_load_throughput_GB_per_second_count[('device', 'cuda:0'), ('engine_id', '4108114712633104689'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 2.0,
+      "lmcache_mp_l0_l1_load_throughput_GB_per_second_sum[('device', 'cuda:0'), ('engine_id', '4108114712633104689'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 10.596055860819558,
+      "lmcache_mp_l0_l1_store_throughput_GB_per_second_count[('device', 'cuda:0'), ('engine_id', '4108114712633104689'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 39.0,
+      "lmcache_mp_l0_l1_store_throughput_GB_per_second_sum[('device', 'cuda:0'), ('engine_id', '4108114712633104689'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 487.47667123745555,
+      "lmcache_mp_l1_chunk_reuse_gap_seconds_count[('l1_tag', '_default')]": 2.0,
+      "lmcache_mp_l1_chunk_reuse_gap_seconds_sum[('l1_tag', '_default')]": 0.07008790969848633,
+      "lmcache_mp_l1_eviction_loop_ticks_total[]": 17.0,
+      "lmcache_mp_l1_read_chunks_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn'), ('l1_tag', '_default')]": 238.0,
+      "lmcache_mp_l1_write_chunks_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn'), ('l1_tag', '_default')]": 236.0,
+      "lmcache_mp_l2_prefetch_lookup_objects_chunks_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn')]": 236.0,
+      "lmcache_mp_l2_prefetch_lookup_requests_total[]": 13.0,
+      "lmcache_mp_l2_store_completed_objects_chunks_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn')]": 236.0,
+      "lmcache_mp_l2_store_completed_requests_total[('l2_name', 'fs_native')]": 39.0,
+      "lmcache_mp_l2_store_submitted_objects_chunks_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn')]": 236.0,
+      "lmcache_mp_l2_store_submitted_requests_total[]": 39.0,
+      "lmcache_mp_l2_store_throughput_GB_per_second_count[('l2_name', 'fs_native')]": 39.0,
+      "lmcache_mp_l2_store_throughput_GB_per_second_sum[('l2_name', 'fs_native')]": 67.13147645155111,
+      "lmcache_mp_lookup_hit_l1_keys_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 2.0,
+      "lmcache_mp_lookup_hit_l1_tokens_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 512.0,
+      "lmcache_mp_lookup_hit_tokens_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 512.0,
+      "lmcache_mp_lookup_prompt_tokens_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 262096.0,
+      "lmcache_mp_lookup_request_hit_tokens_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 202688.0,
+      "lmcache_mp_lookup_requested_tokens_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 60928.0,
+      "lmcache_mp_lookups_requests_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 15.0,
+      "lmcache_mp_num_chunks_loaded_total[('cache_salt', 'real_l4-dram_nvme-r1-c32768-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct'), ('worker_id', '4108114712633104689')]": 2.0,
+      "lmcache_mp_num_finished_retrieves_total[('device', 'cuda:0')]": 2.0,
+      "lmcache_mp_num_finished_stores_total[('device', 'cuda:0')]": 39.0,
+      "lmcache_mp_num_submitted_retrieves_total[('device', 'cuda:0')]": 2.0,
+      "lmcache_mp_num_submitted_stores_total[('device', 'cuda:0')]": 39.0
+    },
+    "source": "LMCache /metrics, difference over the measured window"
+  }
+}

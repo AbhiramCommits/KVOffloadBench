@@ -1,0 +1,82 @@
+{
+  "active_tiers": [
+    "dram",
+    "nvme"
+  ],
+  "capacity_label": "medium",
+  "context_tokens": 16384,
+  "duration_s": 15.0,
+  "e2e_ms": {
+    "count": 23.0,
+    "max": 2246.332757,
+    "mean": 1341.139491826087,
+    "p50": 1262.119281,
+    "p95": 2207.5640776,
+    "p99": 2240.5054509
+  },
+  "engine_mode": "real",
+  "engine_selection_reason": "CUDA + vLLM available; LMCacheMPConnector, L2 via lmcache",
+  "goodput_fraction_of_attempted": 1.0,
+  "goodput_req_s": 1.5333333333333334,
+  "goodput_requests": 23,
+  "itl_ms": {
+    "count": 1033.0,
+    "max": 227.389492,
+    "mean": 23.288560529525654,
+    "p50": 16.259938,
+    "p95": 84.86653839999994,
+    "p99": 199.65404836
+  },
+  "kv_bytes_offloaded": 1423966208,
+  "kv_bytes_restored": 22020096,
+  "max_concurrency": 16,
+  "name": "real_l4",
+  "nvmeof_fell_back": false,
+  "offload_bandwidth_gib_s": 0.08841145833333333,
+  "output_tokens_per_s": 70.4,
+  "output_tokens_total": 1056,
+  "per_tier_hits": [
+    768,
+    0
+  ],
+  "prefix_cache_hit_rate": 0.8433277027027027,
+  "request_rate": 2.0,
+  "requested_tiers": [
+    "dram",
+    "nvme"
+  ],
+  "requests_attempted": 23,
+  "requests_completed": 23,
+  "requests_failed": 0,
+  "requests_measured": 23,
+  "restore_bandwidth_gib_s": 0.0013671875,
+  "restore_service_gib_s": 6.99559364066463,
+  "run_id": "real_l4-dram_nvme-r2-c16384-kmedium-longctx_multiturn",
+  "slo": {
+    "tpot_ms": 120.0,
+    "ttft_ms": 4000.0
+  },
+  "tier_chain": "dram_nvme",
+  "tpot_ms": {
+    "count": 23.0,
+    "max": 44.95254595744681,
+    "mean": 23.179962626705848,
+    "p50": 21.96661685106383,
+    "p95": 37.19159005449553,
+    "p99": 43.32970597455045
+  },
+  "trace": "traces/longctx_multiturn.jsonl",
+  "trace_sha256": "3494c28288b559669595d10ed47a79d5f2bf8a82bbfada8d74e6c917da21b58f",
+  "ttft_ms": {
+    "count": 23.0,
+    "max": 715.015971,
+    "mean": 295.1793602173913,
+    "p50": 209.008406,
+    "p95": 555.0306155,
+    "p99": 680.1611503400002
+  },
+  "wall_clock_s": 22.410737850994337,
+  "warmup_requests": 3,
+  "warmup_s": 1.0,
+  "window_s": 15.0
+}

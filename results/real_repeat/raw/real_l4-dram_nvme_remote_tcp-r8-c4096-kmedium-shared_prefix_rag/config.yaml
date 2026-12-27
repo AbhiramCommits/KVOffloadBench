@@ -1,0 +1,69 @@
+name: real_l4
+run_id: real_l4-dram_nvme_remote_tcp-r8-c4096-kmedium-shared_prefix_rag
+description: The main.yaml matrix on vLLM + LMCache with an NVIDIA L4.
+tier_chain: dram_nvme_remote_tcp
+capacity_label: medium
+axis_values:
+  tier_chain: dram_nvme_remote_tcp
+  request_rate: 8
+  context_tokens: 4096
+  kv_cache_capacity_mib: 2390
+  trace: shared_prefix_rag
+engine:
+  mode: real
+  model: Qwen/Qwen2.5-1.5B-Instruct
+  tensor_parallel: 1
+  max_model_len: 32768
+  connector: lmcache
+  model_shape:
+    layers: 28
+    kv_heads: 2
+    head_dim: 128
+    dtype: bfloat16
+    block_tokens: 16
+    tensor_parallel: 1
+    bytes_per_token: 28672
+    bytes_per_block: 458752
+  calibration_path: null
+  dtype: auto
+  gpu_memory_utilization: 0.9
+  max_num_seqs: 128
+  gpu_kv_cache_mib: 4096
+tiers:
+- kind: dram
+  capacity_mib: 2390
+  path: null
+  endpoint: null
+  block_size_kib: 512
+  queue_depth: 8
+  direct_io: true
+  extra: {}
+- kind: nvme
+  capacity_mib: 2390
+  path: results/cache/sweep/nvme.bin
+  endpoint: null
+  block_size_kib: 512
+  queue_depth: 8
+  direct_io: true
+  extra: {}
+- kind: remote_tcp
+  capacity_mib: 9560
+  path: null
+  endpoint: 127.0.0.1:6390
+  block_size_kib: 512
+  queue_depth: 8
+  direct_io: true
+  extra:
+    target_path: results/cache/sweep/target.bin
+    target_capacity_mib: 9560
+workload:
+  trace: shared_prefix_rag
+  request_rate: 8.0
+  context_tokens: 4096
+  max_concurrency: 16
+  duration_s: 15.0
+  seed: 2024
+  warmup_s: 1.0
+slo:
+  ttft_ms: 4000.0
+  tpot_ms: 120.0

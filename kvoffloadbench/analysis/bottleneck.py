@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 
 RESULTS = Path("results")
@@ -39,8 +40,8 @@ def _ceilings() -> dict[str, dict[str, Any]]:
         near = group[group["block_kib"].isin([64, 256])]
         if near.empty:
             near = group
-        best_bw = near.iloc[int(near["gib_s"].to_numpy().argmax())]
-        best_iops = near.iloc[int(near["iops"].to_numpy().argmax())]
+        best_bw = near.iloc[int(np.argmax(near["gib_s"].to_numpy()))]
+        best_iops = near.iloc[int(np.argmax(near["iops"].to_numpy()))]
         out[str(tier)] = {
             "ceiling_read_gib_s": float(best_bw["gib_s"]),
             "ceiling_read_iops": float(best_iops["iops"]),
@@ -125,7 +126,7 @@ def attribute_run(
     note = ""
     if metrics.get("engine_mode") == "emulated":
         note = (
-            "compute time is the calibrated model on this host "
+            "compute time comes from the calibrated model "
             f"({engine.get('calibration', {}).get('device', 'n/a')}); storage time is real I/O"
         )
     return {
@@ -267,10 +268,10 @@ def _write_markdown(
             "",
             "## Interpretation",
             "",
-            "The emulated compute model uses this laptop's measured gpt2 timings, so `compute_calibrated`",
+            "The emulated compute model uses gpt2 timings from my M3 MacBook Air, so `compute_calibrated`",
             "labels mean the calibrated prefill/decode budget dominates, not that an H200 was saturated.",
             "`queueing_concurrency` means arrivals outran the in-flight limit before storage could be blamed.",
-            "`storage_*` labels are reserved for runs whose measured restore rate actually approached the",
+            "`storage_*` labels are reserved for runs whose measured restore rate approached the",
             "measured tier ceiling; the achieved/ceiling column makes that comparison explicit.",
         ]
     (table_dir / "bottleneck_attribution.md").write_text("\n".join(lines) + "\n")

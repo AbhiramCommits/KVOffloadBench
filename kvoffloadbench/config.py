@@ -178,7 +178,7 @@ class EngineConfig:
     dtype: str = "auto"
     gpu_memory_utilization: float = 0.9
     max_num_seqs: int = 128
-    nixl_agent_config: dict[str, Any] = field(default_factory=dict)
+    gpu_kv_cache_mib: int | None = None
 
     def __post_init__(self) -> None:
         if self.mode not in ENGINE_MODES:
@@ -198,6 +198,8 @@ class EngineConfig:
             raise ConfigError("engine.max_model_len must be an integer >= 128")
         if not 0.0 < self.gpu_memory_utilization <= 1.0:
             raise ConfigError("engine.gpu_memory_utilization must be in (0, 1]")
+        if self.gpu_kv_cache_mib is not None and self.gpu_kv_cache_mib <= 0:
+            raise ConfigError("engine.gpu_kv_cache_mib must be > 0")
         if self.mode == "real" and self.connector == "none":
             raise ConfigError("engine.mode='real' requires connector 'lmcache' or 'nixl'")
 
@@ -267,12 +269,12 @@ class RunConfig:
     def __post_init__(self) -> None:
         if not isinstance(self.name, str) or not self.name.strip():
             raise ConfigError("run.name must be a non-empty string")
-        if not self.tiers:
+        if not self.tiers and self.engine.mode != "real":
             raise ConfigError("run.tiers must contain at least one tier")
         kinds = [t.kind for t in self.tiers]
         if len(set(kinds)) != len(kinds):
             raise ConfigError(f"run.tiers has duplicate kinds: {kinds}")
-        if kinds[0] not in ("hbm", "dram"):
+        if kinds and kinds[0] not in ("hbm", "dram"):
             raise ConfigError(
                 "the first tier must be 'hbm' or 'dram' (the hot cache); got "
                 f"{kinds[0]!r}"
@@ -383,7 +385,7 @@ def _build_engine(raw: Mapping[str, Any] | None, where: str) -> EngineConfig:
         "dtype",
         "gpu_memory_utilization",
         "max_num_seqs",
-        "nixl_agent_config",
+        "gpu_kv_cache_mib",
     }
     _check_keys(raw, allowed, where)
     shape_raw = raw.get("model_shape") or {}
@@ -401,9 +403,7 @@ def _build_engine(raw: Mapping[str, Any] | None, where: str) -> EngineConfig:
     shape = ModelShape(**shape_raw)
     if "tensor_parallel" in raw and "tensor_parallel" not in shape_raw:
         shape = dataclasses.replace(shape, tensor_parallel=int(raw["tensor_parallel"]))
-    nixl_cfg = raw.get("nixl_agent_config") or {}
-    if not isinstance(nixl_cfg, dict):
-        raise ConfigError(f"{where}.nixl_agent_config must be a mapping")
+    gpu_kv = raw.get("gpu_kv_cache_mib")
     return EngineConfig(
         mode=str(raw.get("mode", "auto")),
         model=str(raw.get("model", "gpt2")),
@@ -415,7 +415,7 @@ def _build_engine(raw: Mapping[str, Any] | None, where: str) -> EngineConfig:
         dtype=str(raw.get("dtype", "auto")),
         gpu_memory_utilization=float(raw.get("gpu_memory_utilization", 0.9)),
         max_num_seqs=int(raw.get("max_num_seqs", 128)),
-        nixl_agent_config=nixl_cfg,
+        gpu_kv_cache_mib=int(gpu_kv) if gpu_kv is not None else None,
     )
 
 
@@ -572,11 +572,15 @@ def load_sweep(path: str | Path) -> list[RunConfig]:
     axis_values: dict[str, list[tuple[Any, str]]] = {
         axis: _axis_values(value, axis) for axis, value in axes_raw.items()
     }
-    for chain_name, chain in chains_raw.items():
-        if not isinstance(chain, list) or not chain:
-            raise ConfigError(f"chains.{chain_name} must be a non-empty list of tiers")
-
     engine = _build_engine(raw.get("engine"), "engine")
+
+    for chain_name, chain in chains_raw.items():
+        if not isinstance(chain, list) or (not chain and engine.mode != "real"):
+            raise ConfigError(
+                f"chains.{chain_name} must be a list of tiers; only mode 'real' allows an "
+                "empty one (vLLM with its GPU cache and nothing else)"
+            )
+
     slo = _build_slo(raw.get("slo"), "slo")
     workload_defaults = raw.get("workload_defaults") or {}
     if not isinstance(workload_defaults, dict):

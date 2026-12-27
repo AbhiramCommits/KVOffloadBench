@@ -1,0 +1,6 @@
+metric,cells,median_abs_error,median_ratio,min_ratio,max_ratio,rank_correlation
+ttft_p50_ms,64,143.748,0.696,0.102,3.663,0.881
+ttft_p99_ms,64,500.318,1.156,0.155,5.065,0.832
+tpot_p50_ms,64,8.994,0.641,0.073,1.101,0.864
+goodput_req_s,64,0.0,1.0,0.333,29.0,0.803
+prefix_cache_hit_rate,64,0.006,1.001,0.646,1.007,0.582

@@ -1,0 +1,177 @@
+{
+  "active_tiers": [
+    "dram",
+    "nvme"
+  ],
+  "calibration": {
+    "calibration_id": "20261227T181429Z",
+    "decode_ms_per_token": 14.7940815,
+    "device": "cuda",
+    "engine": "vllm",
+    "gpus": [
+      {
+        "compute_capability": "8.9",
+        "index": 0,
+        "name": "NVIDIA L4",
+        "total_memory_bytes": 23661248512
+      }
+    ],
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "notes": "Single requests on an idle vLLM engine. prefill_ms_per_token is the slope of median TTFT over prompt length; decode_ms_per_token is the median token gap.",
+    "prefill_ms_per_token": 0.11003112818431067,
+    "repeats": 5,
+    "ttft_ms_by_prompt_tokens": {
+      "16384": 1363.0062590236776,
+      "2048": 126.72644795384258,
+      "30000": 3166.028006002307,
+      "8192": 578.9171070209704
+    }
+  },
+  "config": {
+    "axis_values": {
+      "context_tokens": 4096,
+      "kv_cache_capacity_mib": 2390,
+      "request_rate": 2,
+      "tier_chain": "dram_nvme",
+      "trace": "shared_prefix_rag"
+    },
+    "capacity_label": "medium",
+    "description": "The real_l4.yaml matrix on the emulator, calibrated from vLLM on the same L4.",
+    "engine": {
+      "calibration_path": "results/calibration/vllm_l4.json",
+      "connector": "lmcache",
+      "dtype": "auto",
+      "gpu_kv_cache_mib": null,
+      "gpu_memory_utilization": 0.9,
+      "max_model_len": 32768,
+      "max_num_seqs": 128,
+      "mode": "emulated",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "model_shape": {
+        "block_tokens": 16,
+        "bytes_per_block": 458752,
+        "bytes_per_token": 28672,
+        "dtype": "bfloat16",
+        "head_dim": 128,
+        "kv_heads": 2,
+        "layers": 28,
+        "tensor_parallel": 1
+      },
+      "tensor_parallel": 1
+    },
+    "name": "emulated_l4",
+    "run_id": "emulated_l4-dram_nvme-r2-c4096-kmedium-shared_prefix_rag",
+    "slo": {
+      "tpot_ms": 120.0,
+      "ttft_ms": 4000.0
+    },
+    "tier_chain": "dram_nvme",
+    "tiers": [
+      {
+        "block_size_kib": 512,
+        "capacity_mib": 2390,
+        "direct_io": true,
+        "endpoint": null,
+        "extra": {},
+        "kind": "dram",
+        "path": null,
+        "queue_depth": 8
+      },
+      {
+        "block_size_kib": 512,
+        "capacity_mib": 4780,
+        "direct_io": true,
+        "endpoint": null,
+        "extra": {},
+        "kind": "nvme",
+        "path": "results/cache/sweep/nvme.bin",
+        "queue_depth": 8
+      }
+    ],
+    "workload": {
+      "context_tokens": 4096,
+      "duration_s": 15.0,
+      "max_concurrency": 16,
+      "request_rate": 2.0,
+      "seed": 2024,
+      "trace": "shared_prefix_rag",
+      "warmup_s": 1.0
+    }
+  },
+  "engine_mode": "emulated",
+  "engine_selection_reason": "engine.mode='emulated' requested; tier I/O remains real",
+  "env": {
+    "cpu_count_logical": 48,
+    "cpu_count_physical": 48,
+    "cpu_model": "AMD EPYC 9254 24-Core Processor",
+    "cuda_available": true,
+    "device": "cuda",
+    "direct_io": {
+      "detail": "aligned 4 KiB write/read with O_DIRECT",
+      "method": "O_DIRECT",
+      "o_direct_flag": true,
+      "supported": true
+    },
+    "git_branch": "feat/real-vllm-lmcache",
+    "git_dirty": true,
+    "git_sha": "e7fbe7d07a70624cf08ea171df8febe7768a057c",
+    "gpus": [
+      {
+        "compute_capability": "8.9",
+        "index": 0,
+        "name": "NVIDIA L4",
+        "total_memory_bytes": 23661248512
+      }
+    ],
+    "kernel": "6.8.0-149-generic",
+    "machine": "x86_64",
+    "mps_available": false,
+    "nvme_cli": null,
+    "nvme_devices": [],
+    "nvmeof_dev_env": null,
+    "nvmeof_dev_present": false,
+    "pip_freeze_sha256": "dd2166e1d35686d65ab4288d1010fdd29f797e3cc0ef59f10f6b2c661370787d",
+    "pip_package_count": 287,
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "python_version": "3.14.11",
+    "system": "Linux",
+    "timestamp_utc": "2026-12-27T19:05:03.118290+00:00",
+    "torch_cuda_version": "13.2",
+    "total_ram_bytes": 540538007552,
+    "versions": {
+      "kvoffloadbench": "0.1.0",
+      "lmcache": "0.6.0rc2",
+      "matplotlib": "3.11.2",
+      "nixl": "1.5.2",
+      "numpy": "2.4.6",
+      "pandas": "3.1.2",
+      "prometheus-client": "0.22.0",
+      "pyarrow": "27.0.0",
+      "torch": "2.14.0+cu132",
+      "transformers": "5.27.0",
+      "vllm": "0.36.0"
+    }
+  },
+  "finished_utc": "2026-12-27T19:23:00.360234+00:00",
+  "model_shape": {
+    "block_tokens": 16,
+    "bytes_per_block": 458752,
+    "bytes_per_token": 28672,
+    "dtype": "bfloat16",
+    "head_dim": 128,
+    "kv_heads": 2,
+    "layers": 28,
+    "tensor_parallel": 1
+  },
+  "name": "emulated_l4",
+  "requested_tiers": [
+    "dram",
+    "nvme"
+  ],
+  "run_id": "emulated_l4-dram_nvme-r2-c4096-kmedium-shared_prefix_rag",
+  "started_utc": "2026-12-27T19:22:41.381770+00:00",
+  "trace": "traces/shared_prefix_rag.jsonl",
+  "trace_requests": 120,
+  "trace_sha256": "6033ee38c141df3158543bc21746bbd80a852e4b2fc406d3be5cdd6c0b126c61",
+  "wall_clock_s": 18.97845844796393
+}

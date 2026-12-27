@@ -1,0 +1,160 @@
+{
+  "active_tiers": [
+    "dram",
+    "nvme",
+    "remote_tcp"
+  ],
+  "engine": {
+    "cached_prompt_tokens": 74816,
+    "connector": "lmcache",
+    "engine": "vllm",
+    "lmcache_command": [
+      "lmcache",
+      "server",
+      "--host",
+      "localhost",
+      "--port",
+      "55435",
+      "--http-port",
+      "33365",
+      "--chunk-size",
+      "256",
+      "--l1-size-gb",
+      "2.33398",
+      "--l1-init-size-gb",
+      "3",
+      "--eviction-policy",
+      "LRU",
+      "--l2-adapter",
+      "{\"type\": \"fs_native\", \"base_path\": \"/work/repo/results/cache/lmcache/l2\", \"num_workers\": 8, \"num_read_workers\": 8, \"use_odirect\": true, \"max_capacity_gb\": 2.333984375, \"eviction\": {\"eviction_policy\": \"LRU\", \"trigger_watermark\": 0.8, \"eviction_ratio\": 0.2}}",
+      "--l2-adapter",
+      "{\"type\": \"resp\", \"host\": \"127.0.0.1\", \"port\": 6390, \"num_workers\": 8, \"max_capacity_gb\": 9.3359375, \"eviction\": {\"eviction_policy\": \"LRU\", \"trigger_watermark\": 0.8, \"eviction_ratio\": 0.2}}"
+    ],
+    "mode": "real",
+    "mode_selection_reason": "CUDA + vLLM available; LMCacheMPConnector, L2 via lmcache",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "model_shape": {
+      "block_tokens": 16,
+      "bytes_per_block": 458752,
+      "bytes_per_token": 28672,
+      "dtype": "bfloat16",
+      "head_dim": 128,
+      "kv_heads": 2,
+      "layers": 28,
+      "tensor_parallel": 1
+    },
+    "prefix_cache_hit_rate": 0.7941576086956522,
+    "prompt_tokens": 94208,
+    "requests": 23,
+    "store": {
+      "counters": {
+        "offload_bytes": 616562688,
+        "offload_seconds": 0.05142947330980811,
+        "restore_bytes": 22020096,
+        "restore_seconds": 0.002785644846310051
+      },
+      "hit_distribution": [
+        768,
+        0
+      ],
+      "l2_load_requests": {
+        "nvme": 0,
+        "remote_tcp": 0
+      },
+      "raw": {
+        "lmcache_mp_l0_l1_load_throughput_GB_per_second_count[('device', 'cuda:0'), ('engine_id', '2717092445403384085'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 3.0,
+        "lmcache_mp_l0_l1_load_throughput_GB_per_second_sum[('device', 'cuda:0'), ('engine_id', '2717092445403384085'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 23.71454067000158,
+        "lmcache_mp_l0_l1_store_throughput_GB_per_second_count[('device', 'cuda:0'), ('engine_id', '2717092445403384085'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 24.0,
+        "lmcache_mp_l0_l1_store_throughput_GB_per_second_sum[('device', 'cuda:0'), ('engine_id', '2717092445403384085'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 287.72420870151063,
+        "lmcache_mp_l1_chunk_reuse_gap_seconds_count[('l1_tag', '_default')]": 2.0,
+        "lmcache_mp_l1_chunk_reuse_gap_seconds_sum[('l1_tag', '_default')]": 0.053984880447387695,
+        "lmcache_mp_l1_eviction_loop_ticks_total[]": 17.0,
+        "lmcache_mp_l1_read_chunks_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn'), ('l1_tag', '_default')]": 171.0,
+        "lmcache_mp_l1_write_chunks_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn'), ('l1_tag', '_default')]": 84.0,
+        "lmcache_mp_l2_evicted_objects_chunks_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r1-c32768-kmedium-longctx_multiturn')]": 55.0,
+        "lmcache_mp_l2_prefetch_lookup_objects_chunks_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn')]": 84.0,
+        "lmcache_mp_l2_prefetch_lookup_requests_total[]": 20.0,
+        "lmcache_mp_l2_store_completed_objects_chunks_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn')]": 168.0,
+        "lmcache_mp_l2_store_completed_requests_total[('l2_name', 'fs_native')]": 24.0,
+        "lmcache_mp_l2_store_completed_requests_total[('l2_name', 'resp')]": 24.0,
+        "lmcache_mp_l2_store_submitted_objects_chunks_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn')]": 168.0,
+        "lmcache_mp_l2_store_submitted_requests_total[]": 48.0,
+        "lmcache_mp_l2_store_throughput_GB_per_second_count[('l2_name', 'fs_native')]": 24.0,
+        "lmcache_mp_l2_store_throughput_GB_per_second_count[('l2_name', 'resp')]": 24.0,
+        "lmcache_mp_l2_store_throughput_GB_per_second_sum[('l2_name', 'fs_native')]": 42.340389884049245,
+        "lmcache_mp_l2_store_throughput_GB_per_second_sum[('l2_name', 'resp')]": 28.195800672667303,
+        "lmcache_mp_lookup_hit_l1_keys_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 3.0,
+        "lmcache_mp_lookup_hit_l1_tokens_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 768.0,
+        "lmcache_mp_lookup_hit_tokens_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 768.0,
+        "lmcache_mp_lookup_prompt_tokens_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 94208.0,
+        "lmcache_mp_lookup_request_hit_tokens_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 74816.0,
+        "lmcache_mp_lookup_requested_tokens_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 22272.0,
+        "lmcache_mp_lookups_requests_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 23.0,
+        "lmcache_mp_num_chunks_loaded_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct'), ('worker_id', '2717092445403384085')]": 3.0,
+        "lmcache_mp_num_finished_retrieves_total[('device', 'cuda:0')]": 3.0,
+        "lmcache_mp_num_finished_stores_total[('device', 'cuda:0')]": 24.0,
+        "lmcache_mp_num_submitted_retrieves_total[('device', 'cuda:0')]": 3.0,
+        "lmcache_mp_num_submitted_stores_total[('device', 'cuda:0')]": 24.0
+      },
+      "source": "LMCache /metrics, difference over the measured window"
+    },
+    "tokens_generated": 1056
+  },
+  "requested_tiers": [
+    "dram",
+    "nvme",
+    "remote_tcp"
+  ],
+  "store": {
+    "counters": {
+      "offload_bytes": 616562688,
+      "offload_seconds": 0.05142947330980811,
+      "restore_bytes": 22020096,
+      "restore_seconds": 0.002785644846310051
+    },
+    "hit_distribution": [
+      768,
+      0
+    ],
+    "l2_load_requests": {
+      "nvme": 0,
+      "remote_tcp": 0
+    },
+    "raw": {
+      "lmcache_mp_l0_l1_load_throughput_GB_per_second_count[('device', 'cuda:0'), ('engine_id', '2717092445403384085'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 3.0,
+      "lmcache_mp_l0_l1_load_throughput_GB_per_second_sum[('device', 'cuda:0'), ('engine_id', '2717092445403384085'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 23.71454067000158,
+      "lmcache_mp_l0_l1_store_throughput_GB_per_second_count[('device', 'cuda:0'), ('engine_id', '2717092445403384085'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 24.0,
+      "lmcache_mp_l0_l1_store_throughput_GB_per_second_sum[('device', 'cuda:0'), ('engine_id', '2717092445403384085'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 287.72420870151063,
+      "lmcache_mp_l1_chunk_reuse_gap_seconds_count[('l1_tag', '_default')]": 2.0,
+      "lmcache_mp_l1_chunk_reuse_gap_seconds_sum[('l1_tag', '_default')]": 0.053984880447387695,
+      "lmcache_mp_l1_eviction_loop_ticks_total[]": 17.0,
+      "lmcache_mp_l1_read_chunks_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn'), ('l1_tag', '_default')]": 171.0,
+      "lmcache_mp_l1_write_chunks_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn'), ('l1_tag', '_default')]": 84.0,
+      "lmcache_mp_l2_evicted_objects_chunks_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r1-c32768-kmedium-longctx_multiturn')]": 55.0,
+      "lmcache_mp_l2_prefetch_lookup_objects_chunks_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn')]": 84.0,
+      "lmcache_mp_l2_prefetch_lookup_requests_total[]": 20.0,
+      "lmcache_mp_l2_store_completed_objects_chunks_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn')]": 168.0,
+      "lmcache_mp_l2_store_completed_requests_total[('l2_name', 'fs_native')]": 24.0,
+      "lmcache_mp_l2_store_completed_requests_total[('l2_name', 'resp')]": 24.0,
+      "lmcache_mp_l2_store_submitted_objects_chunks_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn')]": 168.0,
+      "lmcache_mp_l2_store_submitted_requests_total[]": 48.0,
+      "lmcache_mp_l2_store_throughput_GB_per_second_count[('l2_name', 'fs_native')]": 24.0,
+      "lmcache_mp_l2_store_throughput_GB_per_second_count[('l2_name', 'resp')]": 24.0,
+      "lmcache_mp_l2_store_throughput_GB_per_second_sum[('l2_name', 'fs_native')]": 42.340389884049245,
+      "lmcache_mp_l2_store_throughput_GB_per_second_sum[('l2_name', 'resp')]": 28.195800672667303,
+      "lmcache_mp_lookup_hit_l1_keys_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 3.0,
+      "lmcache_mp_lookup_hit_l1_tokens_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 768.0,
+      "lmcache_mp_lookup_hit_tokens_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 768.0,
+      "lmcache_mp_lookup_prompt_tokens_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 94208.0,
+      "lmcache_mp_lookup_request_hit_tokens_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 74816.0,
+      "lmcache_mp_lookup_requested_tokens_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 22272.0,
+      "lmcache_mp_lookups_requests_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 23.0,
+      "lmcache_mp_num_chunks_loaded_total[('cache_salt', 'real_l4-dram_nvme_remote_tcp-r2-c4096-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct'), ('worker_id', '2717092445403384085')]": 3.0,
+      "lmcache_mp_num_finished_retrieves_total[('device', 'cuda:0')]": 3.0,
+      "lmcache_mp_num_finished_stores_total[('device', 'cuda:0')]": 24.0,
+      "lmcache_mp_num_submitted_retrieves_total[('device', 'cuda:0')]": 3.0,
+      "lmcache_mp_num_submitted_stores_total[('device', 'cuda:0')]": 24.0
+    },
+    "source": "LMCache /metrics, difference over the measured window"
+  }
+}

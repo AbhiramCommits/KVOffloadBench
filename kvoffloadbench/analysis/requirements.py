@@ -8,7 +8,7 @@ For each context length and target request rate the table answers:
 * the IOPS at the 128 KiB storage block size;
 * the p99 per-block latency budget.
 
-It is computed twice: once for the declared local shape actually exercised by
+It is computed twice: once for the declared local shape exercised by
 the sweep, and once scaled to a 4x H200 Llama-3.3-70B deployment (TP=4). The
 scaling assumptions are stated inline in the generated markdown.
 """
@@ -20,6 +20,7 @@ import math
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 
 RESULTS = Path("results")
@@ -149,7 +150,7 @@ def build_requirements(results_root: str | Path = RESULTS) -> pd.DataFrame:
                         & (measured["request_rate"] == rate)
                     ]
                     if not subset.empty:
-                        row = subset.iloc[int(subset["best_restore"].to_numpy().argmax())]
+                        row = subset.iloc[int(np.argmax(subset["best_restore"].to_numpy()))]
                         best_restore = float(row["best_restore"])
                         best_tier = str(row["tier_chain"])
                 required = req_bw if scope != "local" else req_bw_after_compute
@@ -204,8 +205,8 @@ def build_requirements(results_root: str | Path = RESULTS) -> pd.DataFrame:
         per_rank=False,
         full_budget=False,
         note=(
-            "Declared local shape exercised by this build; compute budget from the "
-            "calibrated gpt2 prefill on this host. Restore is a full prefix miss."
+            "Declared local shape; compute budget from the "
+            "calibrated gpt2 prefill. Restore is a full prefix miss."
         ),
     )
     add_scope(
@@ -267,11 +268,11 @@ def _write_markdown(
         "- Local compute budget uses the measured prefill "
         f"**{calibration.get('prefill_ms_per_token', 0):.4f} ms/token** on "
         f"`{calibration.get('device', 'n/a')}` from `results/calibration/engine_calibration.json`.",
-        "- A full prefix miss is assumed; prefix hits reduce the bytes actually restored, which is",
+        "- A full prefix miss is assumed; prefix hits reduce the bytes restored, which is",
         "  why the measured restore requirement can be lower than this worst case.",
         "- `p99 ... qd8` relaxes the per-block budget by pipelining 8 in-flight block reads.",
         "",
-        "## Local shape (as measured in this build)",
+        "## Local shape (measured on my M3 MacBook Air)",
         "",
         "| ctx | rate | KV MiB/req | blocks | compute ms | I/O budget ms | req GiB/s | sustained GiB/s | req IOPS | p99 budget us | best measured GiB/s | chain | meets |",
         "|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|",
@@ -292,8 +293,8 @@ def _write_markdown(
     lines += [
         "",
         "Where the calibrated local compute alone exceeds the 4 s TTFT budget (32k context),",
-        "the I/O budget is zero and the requirement columns show `-`: that is an honest statement",
-        "that this host's calibrated prefill cannot meet the SLO even with infinitely fast storage.",
+        "the I/O budget is zero and the requirement columns show `-`: the",
+        "calibrated prefill cannot meet the SLO even with infinitely fast storage.",
         "",
         "## Scaled to Llama-3.3-70B on 4x H200 (TP=4)",
         "",

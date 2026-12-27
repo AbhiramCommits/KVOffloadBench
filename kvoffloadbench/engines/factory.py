@@ -1,11 +1,14 @@
-"""Engine factory: choose the real vLLM/NIXL engine or the calibrated emulator.
+"""Engine factory: choose the real vLLM + LMCache engine or the calibrated emulator.
 
 Selection rule, logged loudly and recorded in every result row:
 
 1. ``engine.mode == "emulated"`` -> emulated.
 2. ``engine.mode == "real"``    -> requested connector; raises if unavailable.
-3. ``engine.mode == "auto"``    -> vLLM+NIXL when requested and importable,
-   else vLLM+LMCache when CUDA and vLLM are present, else emulated.
+3. ``engine.mode == "auto"``    -> vLLM+LMCache when CUDA and vLLM are present,
+   else emulated.
+
+``engine.connector`` picks how LMCache reaches the NVMe tier: its own file
+adapter (``lmcache``) or NIXL's POSIX backend (``nixl``).
 """
 
 from __future__ import annotations
@@ -111,13 +114,10 @@ async def build_engine(
 async def _build_real(
     cfg: EngineConfig, run_name: str, tiers: list[TierConfig]
 ) -> Engine:
-    if cfg.connector == "nixl":
-        from kvoffloadbench.engines.nixl import NIXLEngine
+    from kvoffloadbench.engines.vllm_lmcache import VLLMEngine
 
-        engine: Engine = NIXLEngine(cfg, tiers, run_name)
-    else:
-        from kvoffloadbench.engines.vllm_lmcache import VLLMEngine
-
-        engine = VLLMEngine(cfg, tiers, run_name)
-    await engine.start()  # type: ignore[attr-defined]
+    if cfg.connector == "nixl" and not _has("nixl"):
+        raise EngineUnavailable("connector 'nixl' requested but the 'nixl' package is missing")
+    engine = VLLMEngine(cfg, tiers, run_name)
+    await engine.start()
     return engine

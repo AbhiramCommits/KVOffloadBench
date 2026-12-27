@@ -1,0 +1,79 @@
+{
+  "active_tiers": [
+    "dram"
+  ],
+  "capacity_label": "medium",
+  "context_tokens": 32768,
+  "duration_s": 15.0,
+  "e2e_ms": {
+    "count": 23.0,
+    "max": 8069.490136,
+    "mean": 4458.653304695652,
+    "p50": 4423.876913,
+    "p95": 7717.308446499998,
+    "p99": 8008.756716
+  },
+  "engine_mode": "real",
+  "engine_selection_reason": "CUDA + vLLM available; LMCacheMPConnector, L2 via lmcache",
+  "goodput_fraction_of_attempted": 0.8260869565217391,
+  "goodput_req_s": 1.2666666666666666,
+  "goodput_requests": 19,
+  "itl_ms": {
+    "count": 1033.0,
+    "max": 345.827984,
+    "mean": 75.71558325847047,
+    "p50": 23.179893,
+    "p95": 308.7138544,
+    "p99": 336.655945
+  },
+  "kv_bytes_offloaded": 2657091584,
+  "kv_bytes_restored": 22020096,
+  "max_concurrency": 16,
+  "name": "real_l4",
+  "nvmeof_fell_back": false,
+  "offload_bandwidth_gib_s": 0.16497395833333334,
+  "output_tokens_per_s": 70.4,
+  "output_tokens_total": 1056,
+  "per_tier_hits": [
+    768
+  ],
+  "prefix_cache_hit_rate": 0.7769008361334688,
+  "request_rate": 2.0,
+  "requested_tiers": [
+    "dram"
+  ],
+  "requests_attempted": 23,
+  "requests_completed": 23,
+  "requests_failed": 0,
+  "requests_measured": 23,
+  "restore_bandwidth_gib_s": 0.0013671875,
+  "restore_service_gib_s": 6.8906862859436195,
+  "run_id": "real_l4-dram_only-r2-c32768-kmedium-longctx_multiturn",
+  "slo": {
+    "tpot_ms": 120.0,
+    "ttft_ms": 4000.0
+  },
+  "tier_chain": "dram_only",
+  "tpot_ms": {
+    "count": 23.0,
+    "max": 209.62809167741935,
+    "mean": 79.4094787550745,
+    "p50": 81.01093261290322,
+    "p95": 165.3966486986273,
+    "p99": 200.38202062129037
+  },
+  "trace": "traces/longctx_multiturn.jsonl",
+  "trace_sha256": "3494c28288b559669595d10ed47a79d5f2bf8a82bbfada8d74e6c917da21b58f",
+  "ttft_ms": {
+    "count": 23.0,
+    "max": 1946.24853,
+    "mean": 1058.0360218260869,
+    "p50": 1010.012729,
+    "p95": 1939.6366951999998,
+    "p99": 1945.55357508
+  },
+  "wall_clock_s": 24.2807178220246,
+  "warmup_requests": 3,
+  "warmup_s": 1.0,
+  "window_s": 15.0
+}

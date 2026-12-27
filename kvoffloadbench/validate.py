@@ -1,27 +1,23 @@
-"""KV offload/reload correctness validation.
+"""Do KV-shaped blocks come back from every storage tier unchanged?
 
-Two independent checks:
+Random KV-shaped tensors are written to every tier and read back; SHA-256 and
+``torch.equal`` must both pass. The tiered store is then forced to demote every
+block to the last (remote) tier and the same checks are repeated.
 
-1. **Byte and tensor round-trip.** Random KV-shaped tensors are written to every
-   tier and read back; SHA-256 and ``torch.equal`` must both pass. The tiered
-   store is then forced to demote every block to the last (remote) tier and the
-   same checks are repeated.
-2. **Greedy token equivalence.** A fixed greedy prompt set produces a reference
-   token sequence with offload disabled, then the same prompts are replayed
-   through each tier chain; token ids must match exactly.
+This covers the emulator's own tiers. Its output tokens are random numbers, so
+they say nothing about KV; :mod:`kvoffloadbench.validate_real` compares tokens
+on vLLM.
 
 Results go to ``results/validation/kv_correctness.json``.
 """
 
 from __future__ import annotations
 
-import asyncio
 import hashlib
 import json
 import logging
 import math
 import os
-import socket
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -29,9 +25,7 @@ from typing import Any
 
 import yaml
 
-from kvoffloadbench.config import ConfigError, EngineConfig, ModelShape, TierConfig
-from kvoffloadbench.engines.base import GenerationRequest
-from kvoffloadbench.engines.factory import build_engine
+from kvoffloadbench.config import ConfigError, ModelShape, TierConfig
 from kvoffloadbench.target.launcher import TargetHandle, start_target
 from kvoffloadbench.tiers.base import KVTier, TierUnavailable
 from kvoffloadbench.tiers.dram import DRAMTier
@@ -140,22 +134,7 @@ def _build_chain(
     return TieredKVStore(tiers, name="validation_chain")
 
 
-async def _collect_tokens(engine: Any, prompt: str, idx: int, max_tokens: int) -> list[int]:
-    req = GenerationRequest(
-        request_id=f"validate-{idx}",
-        text=prompt,
-        max_tokens=max_tokens,
-        temperature=0.0,
-        seed=7,
-        turn_index=0,
-    )
-    tokens: list[int] = []
-    async for event in engine.generate(req):
-        tokens.append(event.token_id)
-    return tokens
-
-
-async def run_validation(
+def run_validation(
     config_path: str | Path = "configs/validate.yaml",
     out_path: str | Path = "results/validation/kv_correctness.json",
 ) -> dict[str, Any]:
@@ -176,26 +155,11 @@ async def run_validation(
         block_kib *= 2
     count = int(raw.get("blocks", 8))
     seed = int(raw.get("seed", 7))
-    max_tokens = int(raw.get("max_tokens", 8))
-    prompts = [str(p) for p in raw.get("token_prompts") or []]
-    if not prompts:
-        raise ConfigError("validation config needs at least one entry in 'token_prompts'")
     tier_cfg = raw.get("tiers") or {}
     nvme_cfg = tier_cfg.get("nvme") or {}
     remote_cfg = tier_cfg.get("remote") or {}
     dram_cfg = tier_cfg.get("dram") or {}
     nvmeof_cfg = tier_cfg.get("nvmeof") or {}
-
-    engine_raw = raw.get("engine") or {}
-    engine_cfg = EngineConfig(
-        mode=str(engine_raw.get("mode", "emulated")),
-        model=str(engine_raw.get("model", "gpt2")),
-        tensor_parallel=int(engine_raw.get("tensor_parallel", 1)),
-        max_model_len=int(engine_raw.get("max_model_len", 32768)),
-        connector=str(engine_raw.get("connector", "lmcache")),
-        model_shape=shape,
-        calibration_path=engine_raw.get("calibration_path"),
-    )
 
     blocks = _make_blocks(shape, count, seed)
     remote_endpoint = remote_cfg.get("endpoint")
@@ -296,82 +260,11 @@ async def run_validation(
         finally:
             chain.close()
 
-        # Token equivalence across chains (greedy, fixed seed).
-        reference_engine = await build_engine(
-            EngineConfig(**{**engine_cfg.__dict__, "mode": "emulated"}),
-            store=None,
-            run_name="validate-reference",
-            tiers=[],
-        )
-        reference: list[list[int]] = []
-        try:
-            for idx, prompt in enumerate(prompts):
-                reference.append(await _collect_tokens(reference_engine, prompt, idx, max_tokens))
-        finally:
-            await reference_engine.close()
-
-        def _chain_for(include_nvme: bool, include_remote: bool) -> TieredKVStore:
-            return _build_chain(
-                block_bytes=block_bytes,
-                block_kib=block_kib,
-                dram_mib=int(dram_cfg.get("capacity_mib", 32)),
-                nvme_path=str(nvme_cfg.get("path", "results/cache/validate/nvme.bin")),
-                nvme_mib=int(nvme_cfg.get("capacity_mib", 256)) if include_nvme else 0,
-                remote_endpoint=str(remote_endpoint) if remote_endpoint else None,
-                remote_mib=int(remote_cfg.get("capacity_mib", 256)),
-                include_remote=include_remote,
-            )
-
-        chains = {
-            "dram_only": (True, False, False),
-            "dram_nvme": (True, True, False),
-            "dram_nvme_remote_tcp": (True, True, bool(remote_endpoint)),
-        }
-        token_results: dict[str, Any] = {}
-        total_positions = 0
-        matched_positions = 0
-        for label, (_inc_dram, inc_nvme, inc_remote) in chains.items():
-            store = _chain_for(inc_nvme, inc_remote)
-            engine = await build_engine(
-                EngineConfig(**{**engine_cfg.__dict__, "mode": "emulated"}),
-                store=store,
-                run_name=f"validate-{label}",
-                tiers=[],
-            )
-            seqs: list[list[int]] = []
-            try:
-                for idx, prompt in enumerate(prompts):
-                    seqs.append(await _collect_tokens(engine, prompt, idx, max_tokens))
-            finally:
-                await engine.close()
-                store.close()
-            matches = 0
-            total = 0
-            for ref_seq, got_seq in zip(reference, seqs, strict=True):
-                total += len(ref_seq)
-                matches += sum(
-                    1 for a, b in zip(ref_seq, got_seq, strict=True) if a == b
-                )
-            total_positions += total
-            matched_positions += matches
-            token_results[label] = {
-                "sequences_compared": len(reference),
-                "tokens_compared": total,
-                "exact_matches": matches,
-                "exact_match_rate": matches / total if total else 0.0,
-                "reference_sha256": hashlib.sha256(
-                    json.dumps(reference, separators=(",", ":")).encode()
-                ).hexdigest(),
-            }
-
         byte_mismatches = sum(r["byte_mismatches"] for r in roundtrip) + int(
             tiered_result.get("byte_mismatches", 0)
         ) + int(tiered_result.get("promoted_read_mismatches", 0))
         validation: dict[str, Any] = {
             "timestamp_utc": datetime.now(UTC).isoformat(),
-            "hostname": socket.gethostname(),
-            "mode": "emulated",
-            "engine": engine_cfg.model,
             "model_shape": shape.to_dict(),
             "block_bytes": block_bytes,
             "block_size_kib": block_kib,
@@ -381,31 +274,16 @@ async def run_validation(
             + len(blocks) * 2,
             "byte_mismatches": byte_mismatches,
             "sha_mismatches": sum(r["sha_mismatches"] for r in roundtrip),
-            "token_exact_match_rate": matched_positions / total_positions
-            if total_positions
-            else 0.0,
-            "token_chains": token_results,
-            "prompts": prompts,
             "tiered_store": {k: v for k, v in tiered_result.items() if k != "_before"},
             "tiered_store_blocks_tracked_before": tiered_result.get("_before"),
-            "calibration": reference_engine.stats().get("calibration")
-            if hasattr(reference_engine, "stats")
-            else None,
-            "real_engine_note": (
-                "This host has no CUDA GPU, so the greedy equivalence check uses the "
-                "calibrated emulated engine. The byte/tensor checks exercise real tier "
-                "I/O. On a GPU host the same module uses vLLM with offload disabled vs "
-                "enabled for the token check."
-            ),
         }
         out = Path(out_path)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(validation, indent=2, sort_keys=True))
         log.warning(
-            "validation: blocks=%d byte_mismatches=%d token_match=%.3f -> %s",
+            "validation: blocks=%d byte_mismatches=%d -> %s",
             validation["blocks_compared"],
             validation["byte_mismatches"],
-            validation["token_exact_match_rate"],
             out,
         )
         return validation
@@ -415,12 +293,10 @@ async def run_validation(
 
 
 def main(config: str | Path = "configs/validate.yaml", out: str | Path = "results/validation/kv_correctness.json") -> int:
-    result = asyncio.run(run_validation(config, out))
-    ok = result["byte_mismatches"] == 0 and result["token_exact_match_rate"] == 1.0
+    result = run_validation(config, out)
+    ok = result["byte_mismatches"] == 0 and result["sha_mismatches"] == 0
     print(
         f"tiers={result['tiers_checked']} blocks={result['blocks_compared']} "
-        f"byte_mismatches={result['byte_mismatches']} "
-        f"token_exact_match_rate={result['token_exact_match_rate']:.3f} "
-        f"mode={result['mode']}"
+        f"byte_mismatches={result['byte_mismatches']}"
     )
     return 0 if ok else 1

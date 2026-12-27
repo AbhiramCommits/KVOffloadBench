@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import fcntl
 import os
-import platform
+import sys
 import threading
 import time
 from collections import OrderedDict
@@ -125,7 +125,7 @@ class FileExtentStore:
                     return fd
                 except OSError:
                     pass
-            elif platform.system() == "Darwin":
+            elif sys.platform == "darwin":
                 fd = os.open(self.path, flags, 0o600)
                 try:
                     fcntl.fcntl(fd, fcntl.F_NOCACHE, 1)

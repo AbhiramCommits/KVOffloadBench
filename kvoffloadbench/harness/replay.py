@@ -18,8 +18,9 @@ from rich.console import Console
 from rich.table import Table
 
 from kvoffloadbench.config import ConfigError, RunConfig
-from kvoffloadbench.engines.base import GenerationRequest
+from kvoffloadbench.engines.base import Engine, GenerationRequest
 from kvoffloadbench.engines.factory import build_engine
+from kvoffloadbench.engines.vllm_lmcache import VLLMEngine
 from kvoffloadbench.env import cached_fingerprint
 from kvoffloadbench.harness.prom import ReplayMetrics
 from kvoffloadbench.metrics import aggregate_requests, request_timings, slo_met
@@ -84,8 +85,12 @@ async def run_replay(
     duration_override: float | None = None,
     out_root: str | Path = RAW_ROOT,
     drain_timeout_s: float = 120.0,
+    shared_engine: VLLMEngine | None = None,
 ) -> dict[str, Any]:
-    """Execute one run, write results/raw/<run_id>/, and return the metrics dict."""
+    """Execute one run, write results/raw/<run_id>/, and return the metrics dict.
+
+    ``shared_engine`` is a started real engine to reuse; the caller closes it.
+    """
     run_id = run.run_id()
     outdir = Path(out_root) / run_id
     outdir.mkdir(parents=True, exist_ok=True)
@@ -103,9 +108,12 @@ async def run_replay(
 
     started = datetime.now(UTC)
     wall_t0 = time.perf_counter()
-    target = _start_remote_target(run, run_id)
+    # The real engine keeps its tiers in LMCache, so the emulator's store and
+    # TCP target are only started for the other modes.
+    real = run.engine.mode == "real"
+    target = None if real else _start_remote_target(run, run_id)
     store = None
-    engine = None
+    engine: Engine | None = None
     metrics = ReplayMetrics(port=metrics_port, run_id=run_id)
     metrics.start()
     records: list[dict[str, Any]] = []
@@ -116,9 +124,17 @@ async def run_replay(
     active_tiers: list[str] = []
     requested_tiers = [t.kind for t in run.tiers]
     try:
-        store = build_store(run.tiers, name=run_id)
-        active_tiers = [t.kind for t in store.tiers]
-        engine = await build_engine(run.engine, store, run_id, list(run.tiers))
+        if real:
+            active_tiers = list(requested_tiers)
+        else:
+            store = build_store(run.tiers, name=run_id)
+            active_tiers = [t.kind for t in store.tiers]
+        if shared_engine is not None:
+            await shared_engine.begin_run(run_id)
+            serving: Engine = shared_engine
+        else:
+            serving = await build_engine(run.engine, store, run_id, list(run.tiers))
+        engine = serving
 
         async def serve(rec: dict[str, Any], arrival_ns: int, warmup_flag: bool) -> None:
             queue_t0 = time.perf_counter_ns()
@@ -163,7 +179,7 @@ async def run_replay(
                     row["queue_ms"] = (time.perf_counter_ns() - queue_t0) / 1e6
                     row["start_ns"] = time.perf_counter_ns()
                     timestamps: list[int] = []
-                    async for event in engine.generate(req):
+                    async for event in serving.generate(req):
                         timestamps.append(event.timestamp_ns)
                     if not timestamps:
                         row["status"] = "failed"
@@ -236,10 +252,10 @@ async def run_replay(
             if warm_tasks:
                 await asyncio.gather(*warm_tasks, return_exceptions=True)
             warm_tasks.clear()
-        if hasattr(store, "reset_stats"):
+        if store is not None:
             store.reset_stats()
-        if hasattr(engine, "reset_stats"):
-            engine.reset_stats()
+        if hasattr(serving, "reset_stats"):
+            serving.reset_stats()
         log.warning(
             "run %s: warmup complete (%d requests), starting %.1fs measured window",
             run_id,
@@ -270,8 +286,12 @@ async def run_replay(
         await _drain(tasks, drain_timeout_s)
         window_s = duration
 
-        store_stats = store.stats()
-        engine_stats = engine.stats()
+        engine_stats = serving.stats()
+        store_stats = (
+            engine_stats["store"]
+            if serving.mode == "real" or store is None
+            else store.stats()
+        )
         aggregate = aggregate_requests(
             records,
             slo_ttft_ms=run.slo.ttft_ms,
@@ -282,7 +302,8 @@ async def run_replay(
             store_stats=store_stats,
             warmup_requests=warmup_count,
         )
-        metrics.update_store(store_stats)
+        if store is not None:
+            metrics.update_store(store_stats)
         metrics.goodput_ratio.set(aggregate["goodput_fraction_of_attempted"])
 
         wall_s = time.perf_counter() - wall_t0
@@ -357,7 +378,7 @@ async def run_replay(
         _print_summary(result)
         return result
     finally:
-        if engine is not None:
+        if engine is not None and engine is not shared_engine:
             try:
                 await engine.close()
             except Exception:

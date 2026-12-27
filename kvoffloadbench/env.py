@@ -16,7 +16,6 @@ import mmap
 import os
 import platform
 import shutil
-import socket
 import subprocess
 import sys
 import tempfile
@@ -201,7 +200,7 @@ def _probe_direct_io() -> dict[str, Any]:
                 buf.close()
             finally:
                 os.close(fd)
-        elif platform.system() == "Darwin":
+        elif sys.platform == "darwin":
             import fcntl
 
             fd = os.open(path, os.O_RDWR | os.O_CREAT | os.O_TRUNC, 0o600)
@@ -246,13 +245,11 @@ def fingerprint(repo: Path | None = None, include_pip_freeze: bool = True) -> di
     freeze_sha, freeze_count = _pip_freeze() if include_pip_freeze else (None, 0)
     return {
         "timestamp_utc": datetime.now(UTC).isoformat(),
-        "hostname": socket.gethostname(),
         "platform": platform.platform(),
         "system": platform.system(),
         "kernel": platform.release(),
         "machine": platform.machine(),
         "python_version": platform.python_version(),
-        "python_executable": sys.executable,
         "cpu_model": _cpu_model(),
         "cpu_count_physical": physical,
         "cpu_count_logical": logical,

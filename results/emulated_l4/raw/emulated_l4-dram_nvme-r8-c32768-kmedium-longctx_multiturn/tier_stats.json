@@ -1,0 +1,261 @@
+{
+  "active_tiers": [
+    "dram",
+    "nvme"
+  ],
+  "engine": {
+    "blocks_offloaded": 24424,
+    "blocks_restored": 0,
+    "bytes_offloaded": 11204558848,
+    "bytes_restored": 0,
+    "calibration": {
+      "calibration_id": "20261227T181429Z",
+      "decode_ms_per_token": 14.7940815,
+      "device": "cuda",
+      "engine": "vllm",
+      "gpus": [
+        {
+          "compute_capability": "8.9",
+          "index": 0,
+          "name": "NVIDIA L4",
+          "total_memory_bytes": 23661248512
+        }
+      ],
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "notes": "Single requests on an idle vLLM engine. prefill_ms_per_token is the slope of median TTFT over prompt length; decode_ms_per_token is the median token gap.",
+      "prefill_ms_per_token": 0.11003112818431067,
+      "repeats": 5,
+      "ttft_ms_by_prompt_tokens": {
+        "16384": 1363.0062590236776,
+        "2048": 126.72644795384258,
+        "30000": 3166.028006002307,
+        "8192": 578.9171070209704
+      }
+    },
+    "decode_blocks_put": 333,
+    "decode_compute_s": 78.82286623199914,
+    "engine": "emulated",
+    "mode": "emulated",
+    "mode_selection_reason": "engine.mode='emulated' requested; tier I/O remains real",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "model_shape": {
+      "block_tokens": 16,
+      "bytes_per_block": 458752,
+      "bytes_per_token": 28672,
+      "dtype": "bfloat16",
+      "head_dim": 128,
+      "kv_heads": 2,
+      "layers": 28,
+      "tensor_parallel": 1
+    },
+    "prefill_compute_s": 80.43011395565468,
+    "prefix_cache_hit_rate": 0.6527997324902723,
+    "prompt_blocks_hit": 85898,
+    "prompt_blocks_looked_up": 131584,
+    "prompt_blocks_missed": 45686,
+    "requests": 116,
+    "restored_bytes": 39405879296,
+    "storage_io_s": 387.5924350740002,
+    "store": {
+      "counters": {
+        "drops": 0,
+        "gets": 131584,
+        "lookup_hits": 0,
+        "lookup_misses": 0,
+        "lookup_restore_bytes": 0,
+        "lookup_restore_seconds": 0.0,
+        "lookups": 0,
+        "offload_bytes": 11204558848,
+        "offload_ops": 24424,
+        "promotion_skips": 0,
+        "promotions": 0,
+        "puts": 46019,
+        "restore_bytes": 0,
+        "restore_ops": 0,
+        "restore_seconds": 0.0
+      },
+      "hit_distribution": [
+        85898,
+        0
+      ],
+      "name": "emulated_l4-dram_nvme-r8-c32768-kmedium-longctx_multiturn",
+      "resident_bytes": [
+        2505703424,
+        5012193280
+      ],
+      "tiers": [
+        {
+          "block_bytes": 524288,
+          "bytes_read": 39405879296,
+          "bytes_written": 21111308288,
+          "capacity_bytes": 2506096640,
+          "direct_io_requested": true,
+          "errors": 0,
+          "evictions": 27743,
+          "gets": 131584,
+          "hit_rate": 0.6527997324902723,
+          "hits": 85898,
+          "io_mode": "pinned-dram",
+          "misses": 45686,
+          "puts": 46019,
+          "queue_depth": 8,
+          "read_latency_us": {
+            "count": 131584.0,
+            "max": 21414.663,
+            "mean": 746.1250344342777,
+            "p50": 229.8175,
+            "p95": 2108.9145,
+            "p99": 2910.444069999999
+          },
+          "resident_bytes": 2505703424,
+          "tier": "dram",
+          "write_latency_us": {
+            "count": 46019.0,
+            "max": 21621.967,
+            "mean": 959.7649293335361,
+            "p50": 413.736,
+            "p95": 2328.0611,
+            "p99": 3814.7278999999953
+          }
+        },
+        {
+          "block_bytes": 524288,
+          "bytes_read": 0,
+          "bytes_written": 11204558848,
+          "capacity_bytes": 5012193280,
+          "direct_io_requested": true,
+          "errors": 0,
+          "evictions": 14864,
+          "gets": 45686,
+          "hit_rate": 0.0,
+          "hits": 0,
+          "io_mode": "odirect",
+          "misses": 45686,
+          "puts": 24424,
+          "queue_depth": 8,
+          "read_latency_us": {
+            "count": 45686.0,
+            "max": 57.768,
+            "mean": 1.6263435844678895,
+            "p50": 1.562,
+            "p95": 2.694,
+            "p99": 3.4173500000000128
+          },
+          "resident_bytes": 5012193280,
+          "tier": "nvme",
+          "write_latency_us": {
+            "count": 24424.0,
+            "max": 244865.579,
+            "mean": 658.4699708892892,
+            "p50": 421.302,
+            "p95": 801.3269999999995,
+            "p99": 1246.3129300000028
+          }
+        }
+      ]
+    },
+    "tokens_generated": 5328
+  },
+  "requested_tiers": [
+    "dram",
+    "nvme"
+  ],
+  "store": {
+    "counters": {
+      "drops": 0,
+      "gets": 131584,
+      "lookup_hits": 0,
+      "lookup_misses": 0,
+      "lookup_restore_bytes": 0,
+      "lookup_restore_seconds": 0.0,
+      "lookups": 0,
+      "offload_bytes": 11204558848,
+      "offload_ops": 24424,
+      "promotion_skips": 0,
+      "promotions": 0,
+      "puts": 46019,
+      "restore_bytes": 0,
+      "restore_ops": 0,
+      "restore_seconds": 0.0
+    },
+    "hit_distribution": [
+      85898,
+      0
+    ],
+    "name": "emulated_l4-dram_nvme-r8-c32768-kmedium-longctx_multiturn",
+    "resident_bytes": [
+      2505703424,
+      5012193280
+    ],
+    "tiers": [
+      {
+        "block_bytes": 524288,
+        "bytes_read": 39405879296,
+        "bytes_written": 21111308288,
+        "capacity_bytes": 2506096640,
+        "direct_io_requested": true,
+        "errors": 0,
+        "evictions": 27743,
+        "gets": 131584,
+        "hit_rate": 0.6527997324902723,
+        "hits": 85898,
+        "io_mode": "pinned-dram",
+        "misses": 45686,
+        "puts": 46019,
+        "queue_depth": 8,
+        "read_latency_us": {
+          "count": 131584.0,
+          "max": 21414.663,
+          "mean": 746.1250344342777,
+          "p50": 229.8175,
+          "p95": 2108.9145,
+          "p99": 2910.444069999999
+        },
+        "resident_bytes": 2505703424,
+        "tier": "dram",
+        "write_latency_us": {
+          "count": 46019.0,
+          "max": 21621.967,
+          "mean": 959.7649293335361,
+          "p50": 413.736,
+          "p95": 2328.0611,
+          "p99": 3814.7278999999953
+        }
+      },
+      {
+        "block_bytes": 524288,
+        "bytes_read": 0,
+        "bytes_written": 11204558848,
+        "capacity_bytes": 5012193280,
+        "direct_io_requested": true,
+        "errors": 0,
+        "evictions": 14864,
+        "gets": 45686,
+        "hit_rate": 0.0,
+        "hits": 0,
+        "io_mode": "odirect",
+        "misses": 45686,
+        "puts": 24424,
+        "queue_depth": 8,
+        "read_latency_us": {
+          "count": 45686.0,
+          "max": 57.768,
+          "mean": 1.6263435844678895,
+          "p50": 1.562,
+          "p95": 2.694,
+          "p99": 3.4173500000000128
+        },
+        "resident_bytes": 5012193280,
+        "tier": "nvme",
+        "write_latency_us": {
+          "count": 24424.0,
+          "max": 244865.579,
+          "mean": 658.4699708892892,
+          "p50": 421.302,
+          "p95": 801.3269999999995,
+          "p99": 1246.3129300000028
+        }
+      }
+    ]
+  }
+}

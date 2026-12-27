@@ -83,7 +83,7 @@ include:
     kv_cache_capacity_mib: [medium]
     trace: [longctx_multiturn]
 
-  # 8 runs: cache capacity axis (small forces heavy offload, large avoids it).
+  # 4 runs: cache capacity axis (small forces heavy offload, large avoids it).
   - tier_chain: [dram_nvme, dram_nvme_remote_tcp]
     request_rate: [4]
     context_tokens: [16384]

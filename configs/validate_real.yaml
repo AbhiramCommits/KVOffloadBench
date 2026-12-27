@@ -1,0 +1,36 @@
+# GPU checks: `kvoffloadbench validate-real` and `kvoffloadbench calibrate-real`.
+trace: traces/shared_prefix_rag.jsonl
+prompts: 12        # one per prefix group
+# 8,192 tokens fill whole blocks in both vLLM (64) and LMCache (256), so every
+# cache serves 8,192 and vLLM computes the same last 64.
+prompt_tokens: 8256
+max_tokens: 64
+
+engine:
+  mode: real
+  model: Qwen/Qwen2.5-1.5B-Instruct
+  max_model_len: 32768
+  gpu_kv_cache_mib: 4096
+  model_shape: {layers: 28, kv_heads: 2, head_dim: 128, dtype: bfloat16, block_tokens: 16}
+
+cases:
+  - name: nvme_file
+    connector: lmcache
+    tiers:
+      - {kind: dram, capacity_mib: 8192}
+      - {kind: nvme, capacity_mib: 8192, path: unused}
+  - name: nvme_nixl
+    connector: nixl
+    tiers:
+      - {kind: dram, capacity_mib: 8192}
+      - {kind: nvme, capacity_mib: 8192, path: unused}
+  - name: remote_tcp
+    connector: lmcache
+    tiers:
+      - {kind: dram, capacity_mib: 8192}
+      - {kind: remote_tcp, capacity_mib: 8192, endpoint: "127.0.0.1:6390"}
+
+calibration:
+  prompt_tokens: [2048, 8192, 16384, 30000]
+  repeats: 5
+  output_tokens: 33

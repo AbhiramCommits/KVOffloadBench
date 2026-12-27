@@ -1,0 +1,124 @@
+{
+  "active_tiers": [
+    "dram"
+  ],
+  "engine": {
+    "cached_prompt_tokens": 165120,
+    "connector": "lmcache",
+    "engine": "vllm",
+    "lmcache_command": [
+      "lmcache",
+      "server",
+      "--host",
+      "localhost",
+      "--port",
+      "50205",
+      "--http-port",
+      "50597",
+      "--chunk-size",
+      "256",
+      "--l1-size-gb",
+      "2.33398",
+      "--l1-init-size-gb",
+      "3",
+      "--eviction-policy",
+      "LRU"
+    ],
+    "mode": "real",
+    "mode_selection_reason": "CUDA + vLLM available; LMCacheMPConnector, L2 via lmcache",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "model_shape": {
+      "block_tokens": 16,
+      "bytes_per_block": 458752,
+      "bytes_per_token": 28672,
+      "dtype": "bfloat16",
+      "head_dim": 128,
+      "kv_heads": 2,
+      "layers": 28,
+      "tensor_parallel": 1
+    },
+    "prefix_cache_hit_rate": 0.83984375,
+    "prompt_tokens": 196608,
+    "requests": 15,
+    "store": {
+      "counters": {
+        "offload_bytes": 946864128,
+        "offload_seconds": 0.07665056069359238,
+        "restore_bytes": 14680064,
+        "restore_seconds": 0.002388740383913674
+      },
+      "hit_distribution": [
+        512
+      ],
+      "l2_load_requests": {},
+      "raw": {
+        "lmcache_mp_l0_l1_load_throughput_GB_per_second_count[('device', 'cuda:0'), ('engine_id', '4175696048590821183'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 2.0,
+        "lmcache_mp_l0_l1_load_throughput_GB_per_second_sum[('device', 'cuda:0'), ('engine_id', '4175696048590821183'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 12.291050211114543,
+        "lmcache_mp_l0_l1_store_throughput_GB_per_second_count[('device', 'cuda:0'), ('engine_id', '4175696048590821183'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 25.0,
+        "lmcache_mp_l0_l1_store_throughput_GB_per_second_sum[('device', 'cuda:0'), ('engine_id', '4175696048590821183'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 308.8249190325731,
+        "lmcache_mp_l1_eviction_loop_ticks_total[]": 16.0,
+        "lmcache_mp_l1_read_chunks_total[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn'), ('l1_tag', '_default')]": 2.0,
+        "lmcache_mp_l1_write_chunks_total[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn'), ('l1_tag', '_default')]": 129.0,
+        "lmcache_mp_lookup_hit_l1_keys_total[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 2.0,
+        "lmcache_mp_lookup_hit_l1_tokens_total[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 512.0,
+        "lmcache_mp_lookup_hit_tokens_total[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 512.0,
+        "lmcache_mp_lookup_prompt_tokens_total[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 196608.0,
+        "lmcache_mp_lookup_request_hit_tokens_total[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 165120.0,
+        "lmcache_mp_lookup_requested_tokens_total[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 33536.0,
+        "lmcache_mp_lookups_requests_total[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 15.0,
+        "lmcache_mp_num_chunks_loaded_total[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct'), ('worker_id', '4175696048590821183')]": 2.0,
+        "lmcache_mp_num_finished_retrieves_total[('device', 'cuda:0')]": 2.0,
+        "lmcache_mp_num_finished_stores_total[('device', 'cuda:0')]": 25.0,
+        "lmcache_mp_num_submitted_retrieves_total[('device', 'cuda:0')]": 2.0,
+        "lmcache_mp_num_submitted_stores_total[('device', 'cuda:0')]": 25.0,
+        "lmcache_mp_real_reuse_gap_objects_count[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn')]": 1.0,
+        "lmcache_mp_real_reuse_gap_objects_sum[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn')]": 18.0,
+        "lmcache_mp_real_reuse_gap_seconds_count[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn')]": 1.0,
+        "lmcache_mp_real_reuse_gap_seconds_sum[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn')]": 2.452012777328491
+      },
+      "source": "LMCache /metrics, difference over the measured window"
+    },
+    "tokens_generated": 688
+  },
+  "requested_tiers": [
+    "dram"
+  ],
+  "store": {
+    "counters": {
+      "offload_bytes": 946864128,
+      "offload_seconds": 0.07665056069359238,
+      "restore_bytes": 14680064,
+      "restore_seconds": 0.002388740383913674
+    },
+    "hit_distribution": [
+      512
+    ],
+    "l2_load_requests": {},
+    "raw": {
+      "lmcache_mp_l0_l1_load_throughput_GB_per_second_count[('device', 'cuda:0'), ('engine_id', '4175696048590821183'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 2.0,
+      "lmcache_mp_l0_l1_load_throughput_GB_per_second_sum[('device', 'cuda:0'), ('engine_id', '4175696048590821183'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 12.291050211114543,
+      "lmcache_mp_l0_l1_store_throughput_GB_per_second_count[('device', 'cuda:0'), ('engine_id', '4175696048590821183'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 25.0,
+      "lmcache_mp_l0_l1_store_throughput_GB_per_second_sum[('device', 'cuda:0'), ('engine_id', '4175696048590821183'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 308.8249190325731,
+      "lmcache_mp_l1_eviction_loop_ticks_total[]": 16.0,
+      "lmcache_mp_l1_read_chunks_total[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn'), ('l1_tag', '_default')]": 2.0,
+      "lmcache_mp_l1_write_chunks_total[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn'), ('l1_tag', '_default')]": 129.0,
+      "lmcache_mp_lookup_hit_l1_keys_total[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 2.0,
+      "lmcache_mp_lookup_hit_l1_tokens_total[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 512.0,
+      "lmcache_mp_lookup_hit_tokens_total[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 512.0,
+      "lmcache_mp_lookup_prompt_tokens_total[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 196608.0,
+      "lmcache_mp_lookup_request_hit_tokens_total[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 165120.0,
+      "lmcache_mp_lookup_requested_tokens_total[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 33536.0,
+      "lmcache_mp_lookups_requests_total[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 15.0,
+      "lmcache_mp_num_chunks_loaded_total[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct'), ('worker_id', '4175696048590821183')]": 2.0,
+      "lmcache_mp_num_finished_retrieves_total[('device', 'cuda:0')]": 2.0,
+      "lmcache_mp_num_finished_stores_total[('device', 'cuda:0')]": 25.0,
+      "lmcache_mp_num_submitted_retrieves_total[('device', 'cuda:0')]": 2.0,
+      "lmcache_mp_num_submitted_stores_total[('device', 'cuda:0')]": 25.0,
+      "lmcache_mp_real_reuse_gap_objects_count[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn')]": 1.0,
+      "lmcache_mp_real_reuse_gap_objects_sum[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn')]": 18.0,
+      "lmcache_mp_real_reuse_gap_seconds_count[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn')]": 1.0,
+      "lmcache_mp_real_reuse_gap_seconds_sum[('cache_salt', 'real_l4-dram_only-r1-c16384-kmedium-longctx_multiturn')]": 2.452012777328491
+    },
+    "source": "LMCache /metrics, difference over the measured window"
+  }
+}

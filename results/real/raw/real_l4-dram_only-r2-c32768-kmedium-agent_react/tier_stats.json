@@ -1,0 +1,128 @@
+{
+  "active_tiers": [
+    "dram"
+  ],
+  "engine": {
+    "cached_prompt_tokens": 76800,
+    "connector": "lmcache",
+    "engine": "vllm",
+    "lmcache_command": [
+      "lmcache",
+      "server",
+      "--host",
+      "localhost",
+      "--port",
+      "50205",
+      "--http-port",
+      "50597",
+      "--chunk-size",
+      "256",
+      "--l1-size-gb",
+      "2.33398",
+      "--l1-init-size-gb",
+      "3",
+      "--eviction-policy",
+      "LRU"
+    ],
+    "mode": "real",
+    "mode_selection_reason": "CUDA + vLLM available; LMCacheMPConnector, L2 via lmcache",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "model_shape": {
+      "block_tokens": 16,
+      "bytes_per_block": 458752,
+      "bytes_per_token": 28672,
+      "dtype": "bfloat16",
+      "head_dim": 128,
+      "kv_heads": 2,
+      "layers": 28,
+      "tensor_parallel": 1
+    },
+    "prefix_cache_hit_rate": 0.7645747053201657,
+    "prompt_tokens": 100448,
+    "requests": 23,
+    "store": {
+      "counters": {
+        "offload_bytes": 660602880,
+        "offload_seconds": 0.054890438341125655,
+        "restore_bytes": 7340032,
+        "restore_seconds": 0.0008080005645751954
+      },
+      "hit_distribution": [
+        256
+      ],
+      "l2_load_requests": {},
+      "raw": {
+        "lmcache_mp_l0_block_idle_before_evict_seconds_count[('instance_id', '32589'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 4.0,
+        "lmcache_mp_l0_block_idle_before_evict_seconds_sum[('instance_id', '32589'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 285.56551861763,
+        "lmcache_mp_l0_block_lifetime_seconds_count[('instance_id', '32589'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 4.0,
+        "lmcache_mp_l0_block_lifetime_seconds_sum[('instance_id', '32589'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 285.56551861763,
+        "lmcache_mp_l0_l1_load_throughput_GB_per_second_count[('device', 'cuda:0'), ('engine_id', '4175696048590821183'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 1.0,
+        "lmcache_mp_l0_l1_load_throughput_GB_per_second_sum[('device', 'cuda:0'), ('engine_id', '4175696048590821183'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 9.084191672389494,
+        "lmcache_mp_l0_l1_store_throughput_GB_per_second_count[('device', 'cuda:0'), ('engine_id', '4175696048590821183'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 24.0,
+        "lmcache_mp_l0_l1_store_throughput_GB_per_second_sum[('device', 'cuda:0'), ('engine_id', '4175696048590821183'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 288.8384498128762,
+        "lmcache_mp_l1_chunk_evict_reuse_gap_seconds_count[('l1_tag', '_default')]": 5.0,
+        "lmcache_mp_l1_chunk_evict_reuse_gap_seconds_sum[('l1_tag', '_default')]": 1500.0,
+        "lmcache_mp_l1_eviction_loop_ticks_total[]": 17.0,
+        "lmcache_mp_l1_read_chunks_total[('cache_salt', 'real_l4-dram_only-r2-c32768-kmedium-agent_react'), ('l1_tag', '_default')]": 1.0,
+        "lmcache_mp_l1_write_chunks_total[('cache_salt', 'real_l4-dram_only-r2-c32768-kmedium-agent_react'), ('l1_tag', '_default')]": 90.0,
+        "lmcache_mp_lookup_hit_l1_keys_total[('cache_salt', 'real_l4-dram_only-r2-c32768-kmedium-agent_react'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 1.0,
+        "lmcache_mp_lookup_hit_l1_tokens_total[('cache_salt', 'real_l4-dram_only-r2-c32768-kmedium-agent_react'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 256.0,
+        "lmcache_mp_lookup_hit_tokens_total[('cache_salt', 'real_l4-dram_only-r2-c32768-kmedium-agent_react'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 256.0,
+        "lmcache_mp_lookup_prompt_tokens_total[('cache_salt', 'real_l4-dram_only-r2-c32768-kmedium-agent_react'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 100448.0,
+        "lmcache_mp_lookup_request_hit_tokens_total[('cache_salt', 'real_l4-dram_only-r2-c32768-kmedium-agent_react'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 76800.0,
+        "lmcache_mp_lookup_requested_tokens_total[('cache_salt', 'real_l4-dram_only-r2-c32768-kmedium-agent_react'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 23296.0,
+        "lmcache_mp_lookups_requests_total[('cache_salt', 'real_l4-dram_only-r2-c32768-kmedium-agent_react'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 23.0,
+        "lmcache_mp_num_chunks_loaded_total[('cache_salt', 'real_l4-dram_only-r2-c32768-kmedium-agent_react'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct'), ('worker_id', '4175696048590821183')]": 1.0,
+        "lmcache_mp_num_finished_retrieves_total[('device', 'cuda:0')]": 1.0,
+        "lmcache_mp_num_finished_stores_total[('device', 'cuda:0')]": 24.0,
+        "lmcache_mp_num_submitted_retrieves_total[('device', 'cuda:0')]": 1.0,
+        "lmcache_mp_num_submitted_stores_total[('device', 'cuda:0')]": 24.0
+      },
+      "source": "LMCache /metrics, difference over the measured window"
+    },
+    "tokens_generated": 528
+  },
+  "requested_tiers": [
+    "dram"
+  ],
+  "store": {
+    "counters": {
+      "offload_bytes": 660602880,
+      "offload_seconds": 0.054890438341125655,
+      "restore_bytes": 7340032,
+      "restore_seconds": 0.0008080005645751954
+    },
+    "hit_distribution": [
+      256
+    ],
+    "l2_load_requests": {},
+    "raw": {
+      "lmcache_mp_l0_block_idle_before_evict_seconds_count[('instance_id', '32589'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 4.0,
+      "lmcache_mp_l0_block_idle_before_evict_seconds_sum[('instance_id', '32589'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 285.56551861763,
+      "lmcache_mp_l0_block_lifetime_seconds_count[('instance_id', '32589'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 4.0,
+      "lmcache_mp_l0_block_lifetime_seconds_sum[('instance_id', '32589'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 285.56551861763,
+      "lmcache_mp_l0_l1_load_throughput_GB_per_second_count[('device', 'cuda:0'), ('engine_id', '4175696048590821183'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 1.0,
+      "lmcache_mp_l0_l1_load_throughput_GB_per_second_sum[('device', 'cuda:0'), ('engine_id', '4175696048590821183'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 9.084191672389494,
+      "lmcache_mp_l0_l1_store_throughput_GB_per_second_count[('device', 'cuda:0'), ('engine_id', '4175696048590821183'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 24.0,
+      "lmcache_mp_l0_l1_store_throughput_GB_per_second_sum[('device', 'cuda:0'), ('engine_id', '4175696048590821183'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 288.8384498128762,
+      "lmcache_mp_l1_chunk_evict_reuse_gap_seconds_count[('l1_tag', '_default')]": 5.0,
+      "lmcache_mp_l1_chunk_evict_reuse_gap_seconds_sum[('l1_tag', '_default')]": 1500.0,
+      "lmcache_mp_l1_eviction_loop_ticks_total[]": 17.0,
+      "lmcache_mp_l1_read_chunks_total[('cache_salt', 'real_l4-dram_only-r2-c32768-kmedium-agent_react'), ('l1_tag', '_default')]": 1.0,
+      "lmcache_mp_l1_write_chunks_total[('cache_salt', 'real_l4-dram_only-r2-c32768-kmedium-agent_react'), ('l1_tag', '_default')]": 90.0,
+      "lmcache_mp_lookup_hit_l1_keys_total[('cache_salt', 'real_l4-dram_only-r2-c32768-kmedium-agent_react'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 1.0,
+      "lmcache_mp_lookup_hit_l1_tokens_total[('cache_salt', 'real_l4-dram_only-r2-c32768-kmedium-agent_react'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 256.0,
+      "lmcache_mp_lookup_hit_tokens_total[('cache_salt', 'real_l4-dram_only-r2-c32768-kmedium-agent_react'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 256.0,
+      "lmcache_mp_lookup_prompt_tokens_total[('cache_salt', 'real_l4-dram_only-r2-c32768-kmedium-agent_react'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 100448.0,
+      "lmcache_mp_lookup_request_hit_tokens_total[('cache_salt', 'real_l4-dram_only-r2-c32768-kmedium-agent_react'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 76800.0,
+      "lmcache_mp_lookup_requested_tokens_total[('cache_salt', 'real_l4-dram_only-r2-c32768-kmedium-agent_react'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 23296.0,
+      "lmcache_mp_lookups_requests_total[('cache_salt', 'real_l4-dram_only-r2-c32768-kmedium-agent_react'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct')]": 23.0,
+      "lmcache_mp_num_chunks_loaded_total[('cache_salt', 'real_l4-dram_only-r2-c32768-kmedium-agent_react'), ('model_name', 'Qwen/Qwen2.5-1.5B-Instruct'), ('worker_id', '4175696048590821183')]": 1.0,
+      "lmcache_mp_num_finished_retrieves_total[('device', 'cuda:0')]": 1.0,
+      "lmcache_mp_num_finished_stores_total[('device', 'cuda:0')]": 24.0,
+      "lmcache_mp_num_submitted_retrieves_total[('device', 'cuda:0')]": 1.0,
+      "lmcache_mp_num_submitted_stores_total[('device', 'cuda:0')]": 24.0
+    },
+    "source": "LMCache /metrics, difference over the measured window"
+  }
+}

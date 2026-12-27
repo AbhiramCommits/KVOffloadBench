@@ -82,7 +82,26 @@ def build_parser() -> argparse.ArgumentParser:
     p_sweep.add_argument("--metrics-port", type=int, default=0, help="Prometheus port (0=off)")
     p_sweep.add_argument("--force", action="store_true", help="rerun points that already have metrics")
     p_sweep.add_argument("--limit", type=int, default=None, help="only run the first N points")
+    p_sweep.add_argument("--results", default="results", help="results directory")
     p_sweep.set_defaults(func=_cmd_sweep)
+
+    p_real = sub.add_parser(
+        "validate-real", help="check that reloaded KV gives the same tokens on vLLM (GPU)"
+    )
+    p_real.add_argument("--config", default="configs/validate_real.yaml")
+    p_real.add_argument("--out", default="results/validation/kv_correctness_real.json")
+    p_real.set_defaults(func=_cmd_validate_real)
+
+    p_cal = sub.add_parser("calibrate-real", help="time prefill and decode on vLLM (GPU)")
+    p_cal.add_argument("--config", default="configs/validate_real.yaml")
+    p_cal.add_argument("--out", default="results/calibration/vllm_l4.json")
+    p_cal.set_defaults(func=_cmd_calibrate_real)
+
+    p_cmp = sub.add_parser("compare", help="compare emulated sweeps with a real one, cell by cell")
+    p_cmp.add_argument("--real", default="results/real")
+    p_cmp.add_argument("--emulated", default="results/emulated_l4")
+    p_cmp.add_argument("--out", default="results/tables/real_vs_emulated.csv")
+    p_cmp.set_defaults(func=_cmd_compare)
 
     p_gen = sub.add_parser("gen-traces", help="generate deterministic request traces")
     p_gen.add_argument("--out", default="traces/", help="output directory")
@@ -152,8 +171,27 @@ def _cmd_sweep(args: argparse.Namespace) -> int:
         dry_run=args.dry_run,
         force=args.force,
         limit=args.limit,
+        results_root=args.results,
     )
     return 0
+
+
+def _cmd_validate_real(args: argparse.Namespace) -> int:
+    from kvoffloadbench.validate_real import main as validate_real_main
+
+    return validate_real_main(args.config, args.out)
+
+
+def _cmd_calibrate_real(args: argparse.Namespace) -> int:
+    from kvoffloadbench.validate_real import calibrate_main
+
+    return calibrate_main(args.config, args.out)
+
+
+def _cmd_compare(args: argparse.Namespace) -> int:
+    from kvoffloadbench.analysis.compare import main as compare_main
+
+    return compare_main(args.real, args.emulated, args.out)
 
 
 def _cmd_analyze(args: argparse.Namespace) -> int:
