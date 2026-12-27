@@ -200,7 +200,7 @@ def _probe_direct_io() -> dict[str, Any]:
                 buf.close()
             finally:
                 os.close(fd)
-        elif platform.system() == "Darwin":
+        elif sys.platform == "darwin":
             import fcntl
 
             fd = os.open(path, os.O_RDWR | os.O_CREAT | os.O_TRUNC, 0o600)
