@@ -228,7 +228,9 @@ def store_stats(
         copies, speeds = delta(f"{name}_count"), delta(f"{name}_sum")
         return moved / (speeds / copies * 1e9) if speeds > 0 else 0.0
 
-    offload_bytes = int(delta("l1_write_chunks_total")) * chunk_bytes
+    # Chunks loaded from a lower tier are written to host memory too.
+    from_l2 = delta("l2_prefetch_load_completed_chunks_total")
+    offload_bytes = int(delta("l1_write_chunks_total") - from_l2) * chunk_bytes
     restore_bytes = int(delta("num_chunks_loaded_total")) * chunk_bytes
     adapters = {"nvme": ("fs_native", "nixl_store_dynamic"), "remote_tcp": ("resp",)}
     loads = {

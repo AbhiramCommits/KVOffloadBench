@@ -61,6 +61,8 @@ def test_store_stats_only_counts_the_window() -> None:
             f'lmcache_mp_num_chunks_loaded_total{{cache_salt="a",worker_id="1"}} {chunks}\n'
             f'lmcache_mp_l0_l1_load_throughput_GB_per_second_count{{device="cuda:0"}} {copies}\n'
             f'lmcache_mp_l0_l1_load_throughput_GB_per_second_sum{{device="cuda:0"}} {10 * copies}\n'
+            f'lmcache_mp_l1_write_chunks_total{{cache_salt="a"}} {chunks}\n'
+            f'lmcache_mp_l2_prefetch_load_completed_chunks_total{{cache_salt="a"}} {10 * loads}\n'
             f'lmcache_mp_lookup_hit_l1_tokens_total{{cache_salt="a"}} {l1}\n'
             f'lmcache_mp_l2_load_completed_requests_total{{l2_name="resp"}} {loads}\n'
         )
@@ -68,6 +70,7 @@ def test_store_stats_only_counts_the_window() -> None:
     before, after = parse_metrics(scrape(100, 256, 1, 2)), parse_metrics(scrape(350, 768, 4, 7))
     stats = store_stats(before, after, ["dram", "remote_tcp"], 1_000_000)
     assert stats["counters"]["restore_bytes"] == 250_000_000
+    assert stats["counters"]["offload_bytes"] == 220_000_000  # 250 written, 30 came from Redis
     assert stats["counters"]["restore_seconds"] == pytest.approx(0.025)  # at 10 GB/s
     assert stats["hit_distribution"] == [512, 0]
     assert stats["l2_load_requests"] == {"remote_tcp": 3}
