@@ -16,11 +16,11 @@ p99_block_latency_budget    = TTFT_budget / storage_blocks
 - TTFT budget: **4000 ms** (the SLO used by the sweep).
 - Local declared shape: 12 layers, 2 KV heads, head_dim 64, float16 -> **6,144 B/token** (98,304 B per 16-token KV block).
 - Local compute budget uses the measured prefill **0.2139 ms/token** on `mps` from `results/calibration/engine_calibration.json`.
-- A full prefix miss is assumed; prefix hits reduce the bytes actually restored, which is
+- A full prefix miss is assumed; prefix hits reduce the bytes restored, which is
   why the measured restore requirement can be lower than this worst case.
 - `p99 ... qd8` relaxes the per-block budget by pipelining 8 in-flight block reads.
 
-## Local shape (as measured in this build)
+## Local shape (measured on my M3 MacBook Air)
 
 | ctx | rate | KV MiB/req | blocks | compute ms | I/O budget ms | req GiB/s | sustained GiB/s | req IOPS | p99 budget us | best measured GiB/s | chain | meets |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -38,8 +38,8 @@ p99_block_latency_budget    = TTFT_budget / storage_blocks
 | 32768 | 8 | 192.0 | 1536 | 7009 | 0 | - | 1.50 | - | 0 | 0.733 | dram_nvme | - |
 
 Where the calibrated local compute alone exceeds the 4 s TTFT budget (32k context),
-the I/O budget is zero and the requirement columns show `-`: that is an honest statement
-that this host's calibrated prefill cannot meet the SLO even with infinitely fast storage.
+the I/O budget is zero and the requirement columns show `-`: the
+calibrated prefill cannot meet the SLO even with infinitely fast storage.
 
 ## Scaled to Llama-3.3-70B on 4x H200 (TP=4)
 

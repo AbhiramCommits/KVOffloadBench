@@ -53,8 +53,8 @@ calibrated model timing recorded in `results/calibration/engine_calibration.json
 
 ## Interpretation
 
-The emulated compute model uses this laptop's measured gpt2 timings, so `compute_calibrated`
+The emulated compute model uses gpt2 timings from my M3 MacBook Air, so `compute_calibrated`
 labels mean the calibrated prefill/decode budget dominates, not that an H200 was saturated.
 `queueing_concurrency` means arrivals outran the in-flight limit before storage could be blamed.
-`storage_*` labels are reserved for runs whose measured restore rate actually approached the
+`storage_*` labels are reserved for runs whose measured restore rate approached the
 measured tier ceiling; the achieved/ceiling column makes that comparison explicit.
