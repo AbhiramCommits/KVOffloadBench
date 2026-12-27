@@ -108,6 +108,9 @@ class VLLMEngine:
                 kv_connector_extra_config={
                     "lmcache.mp.host": "localhost",
                     "lmcache.mp.port": self.server.port,
+                    # The default sharing mode needs vLLM to size the GPU cache
+                    # itself; this one works with a fixed size.
+                    "lmcache.mp.use_vmm_api": False,
                 },
             )
         try:
