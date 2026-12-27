@@ -1,6 +1,6 @@
 """Run an ``lmcache server`` whose storage levels match a benchmark tier chain.
 
-LMCache 0.5 keeps the cache in a separate server process. Host DRAM is its L1;
+LMCache keeps the cache in a separate server process. Host DRAM is its L1;
 every other tier is an L2 adapter. L1 writes each chunk to *all* L2 adapters,
 and a lookup that misses L1 is served by the first adapter that has the chunk.
 That differs from :class:`TieredKVStore`, which moves a block down one tier at
@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import re
 import shutil
 import socket
@@ -94,10 +95,12 @@ def server_command(
     dram = [t for t in tiers if t.kind == "dram"]
     if not dram:
         raise EngineUnavailable("the real engine needs a 'dram' tier: LMCache's L1 is host memory")
-    size = f"{dram[0].capacity_mib / 1024.0:g}"
+    size = dram[0].capacity_mib / 1024.0
     cmd = ["lmcache", "server", "--host", "localhost", "--port", str(port)]
     cmd += ["--http-port", str(http_port), "--chunk-size", str(chunk_size)]
-    cmd += ["--l1-size-gb", size, "--l1-init-size-gb", size, "--eviction-policy", "LRU"]
+    # Allocate all of it up front. That flag takes whole numbers and is capped at the size.
+    cmd += ["--l1-size-gb", f"{size:g}", "--l1-init-size-gb", str(math.ceil(size))]
+    cmd += ["--eviction-policy", "LRU"]
     for adapter in l2_adapters(tiers, connector, disk_root):
         cmd += ["--l2-adapter", json.dumps(adapter)]
     return cmd

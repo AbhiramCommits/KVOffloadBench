@@ -54,6 +54,12 @@ def test_unsupported_tier_is_refused_not_ignored() -> None:
         server_command([DRAM, block], "lmcache", Path("/tmp/x"), 1, 2, 256)
 
 
+def test_initial_host_memory_is_a_whole_number() -> None:
+    cmd = server_command([TierConfig(kind="dram", capacity_mib=2390)], "lmcache", Path("/x"), 1, 2, 256)
+    assert cmd[cmd.index("--l1-size-gb") + 1] == "2.33398"
+    assert cmd[cmd.index("--l1-init-size-gb") + 1] == "3"
+
+
 def test_store_stats_only_counts_the_window() -> None:
     def scrape(chunks: int, l1: int, loads: int, copies: int) -> str:
         return (
