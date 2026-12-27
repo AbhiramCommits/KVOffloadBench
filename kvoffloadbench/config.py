@@ -269,12 +269,12 @@ class RunConfig:
     def __post_init__(self) -> None:
         if not isinstance(self.name, str) or not self.name.strip():
             raise ConfigError("run.name must be a non-empty string")
-        if not self.tiers:
+        if not self.tiers and self.engine.mode != "real":
             raise ConfigError("run.tiers must contain at least one tier")
         kinds = [t.kind for t in self.tiers]
         if len(set(kinds)) != len(kinds):
             raise ConfigError(f"run.tiers has duplicate kinds: {kinds}")
-        if kinds[0] not in ("hbm", "dram"):
+        if kinds and kinds[0] not in ("hbm", "dram"):
             raise ConfigError(
                 "the first tier must be 'hbm' or 'dram' (the hot cache); got "
                 f"{kinds[0]!r}"
