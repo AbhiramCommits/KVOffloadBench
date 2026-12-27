@@ -207,25 +207,29 @@ class VLLMEngine:
 
     def _store_stats(self) -> dict[str, Any]:
         assert self.server is not None
-        return store_stats(self._baseline, self.server.settled(), [t.kind for t in self.tiers])
+        chunk = self.cfg.model_shape.bytes_per_token * self.server.chunk_size
+        return store_stats(
+            self._baseline, self.server.settled(), [t.kind for t in self.tiers], chunk
+        )
 
 
-def store_stats(before: list[Sample], after: list[Sample], kinds: list[str]) -> dict[str, Any]:
+def store_stats(
+    before: list[Sample], after: list[Sample], kinds: list[str], chunk_bytes: int
+) -> dict[str, Any]:
     """LMCache's own counters over a run, in the shape TieredKVStore reports."""
 
     def delta(name: str, **labels: str) -> float:
         return total(after, _MP + name, **labels) - total(before, _MP + name, **labels)
 
-    # "staging" is the copy between the GPU and pinned host memory.
-    def moved(direction: str) -> tuple[int, float]:
-        labels = {"direction": direction, "phase": "staging"}
-        return (
-            int(delta("transfer_phase_bytes_total", **labels)),
-            delta("transfer_phase_elapsed_seconds_total", **labels),
-        )
+    # LMCache reports the speed of every copy between GPU and host memory, but
+    # no total time, so time is bytes over the mean speed of the copies.
+    def seconds(moved: int, copy: str) -> float:
+        name = f"l0_l1_{copy}_throughput_GB_per_second"
+        copies, speeds = delta(f"{name}_count"), delta(f"{name}_sum")
+        return moved / (speeds / copies * 1e9) if speeds > 0 else 0.0
 
-    offload_bytes, offload_s = moved("d2h")
-    restore_bytes, restore_s = moved("h2d")
+    offload_bytes = int(delta("l1_write_chunks_total")) * chunk_bytes
+    restore_bytes = int(delta("num_chunks_loaded_total")) * chunk_bytes
     adapters = {"nvme": ("fs_native", "nixl_store_dynamic"), "remote_tcp": ("resp",)}
     loads = {
         kind: int(sum(delta("l2_load_completed_requests_total", l2_name=n) for n in names))
@@ -238,9 +242,9 @@ def store_stats(before: list[Sample], after: list[Sample], kinds: list[str]) -> 
         "source": "LMCache /metrics, difference over the measured window",
         "counters": {
             "offload_bytes": offload_bytes,
-            "offload_seconds": offload_s,
+            "offload_seconds": seconds(offload_bytes, "store"),
             "restore_bytes": restore_bytes,
-            "restore_seconds": restore_s,
+            "restore_seconds": seconds(restore_bytes, "load"),
         },
         # Tokens found in host memory, then tokens that had to come from L2.
         "hit_distribution": [l1_tokens, l2_tokens] if len(kinds) > 1 else [l1_tokens],

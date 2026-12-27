@@ -149,6 +149,7 @@ class LMCacheServer:
         self, tiers: list[TierConfig], connector: str, workdir: Path, chunk_size: int = 256
     ) -> None:
         self.tiers = tiers
+        self.chunk_size = chunk_size
         self.workdir = workdir.resolve()
         self.port = _free_port()
         self.http_port = _free_port()
@@ -195,7 +196,12 @@ class LMCacheServer:
         """Scrape until no transfer counter has moved for one second."""
 
         def moving(samples: list[Sample]) -> list[Sample]:
-            return [s for s in samples if s[0].startswith("lmcache_mp_") and s[0].endswith("_total")]
+            # The eviction loop counts its own wake-ups, also when idle.
+            return [
+                s
+                for s in samples
+                if s[0].startswith("lmcache_mp_") and s[0].endswith("_total") and "_ticks_" not in s[0]
+            ]
 
         deadline = time.monotonic() + timeout_s
         last = self.scrape()

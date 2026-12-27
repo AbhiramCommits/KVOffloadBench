@@ -9,6 +9,7 @@ engine:
   model: Qwen/Qwen2.5-1.5B-Instruct
   max_model_len: 32768
   gpu_kv_cache_mib: 4096
+  model_shape: {layers: 28, kv_heads: 2, head_dim: 128, dtype: bfloat16, block_tokens: 16}
 
 cases:
   - name: nvme_file
