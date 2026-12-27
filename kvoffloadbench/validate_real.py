@@ -7,9 +7,11 @@ Every prompt is answered greedily, one at a time:
   comes back from host memory), then after host memory was dropped too (KV
   comes back from the lower tier).
 
-The no-offload repeats show how often vLLM disagrees with itself, which is the
-noise floor for the comparison. A reload pass only counts if the cache counters
-show that KV really came back.
+The fair comparison for a reload is the GPU-cache pass (``vs_gpu_cache``): both
+start from cached KV and compute the same few tail tokens. A full recompute
+(``vs_recomputed``) sends different batch shapes to the GPU, and bfloat16
+rounding alone can then change a greedy token, with or without offload. A
+reload pass only counts if the cache counters show that KV really came back.
 """
 
 from __future__ import annotations
@@ -138,8 +140,9 @@ async def run(config_path: str | Path) -> dict[str, Any]:
                         break
                     await asyncio.to_thread(engine.server.clear_l1)
                 got, stats = await _pass(engine, reqs, label)
-                passes[label] = {**compare(reference, got), **stats}
+                passes[label] = {"vs_recomputed": compare(reference, got), **stats}
                 if label != "empty_cache":
+                    passes[label]["vs_gpu_cache"] = compare(warm, got)
                     ok &= stats["bytes_restored_to_gpu"] > 0
                 if label == "from_lower_tier":
                     ok &= sum(stats["l2_load_requests"].values()) > 0

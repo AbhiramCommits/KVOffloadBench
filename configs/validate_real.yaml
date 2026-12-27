@@ -1,7 +1,9 @@
 # GPU checks: `kvoffloadbench validate-real` and `kvoffloadbench calibrate-real`.
 trace: traces/shared_prefix_rag.jsonl
 prompts: 12        # one per prefix group
-prompt_tokens: 8192
+# 8,192 tokens fill whole blocks in both vLLM (64) and LMCache (256), so every
+# cache serves 8,192 and vLLM computes the same last 64.
+prompt_tokens: 8256
 max_tokens: 64
 
 engine:
