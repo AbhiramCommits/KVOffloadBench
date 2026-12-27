@@ -1,0 +1,79 @@
+{
+  "active_tiers": [
+    "dram"
+  ],
+  "capacity_label": "medium",
+  "context_tokens": 32768,
+  "duration_s": 15.0,
+  "e2e_ms": {
+    "count": 116.0,
+    "max": 66914.141812,
+    "mean": 38109.15681737931,
+    "p50": 38999.188194,
+    "p95": 66218.5653315,
+    "p99": 66609.3749218
+  },
+  "engine_mode": "real",
+  "engine_selection_reason": "CUDA + vLLM available; LMCacheMPConnector, L2 via lmcache",
+  "goodput_fraction_of_attempted": 0.07758620689655173,
+  "goodput_req_s": 0.6,
+  "goodput_requests": 9,
+  "itl_ms": {
+    "count": 5212.0,
+    "max": 401.777623,
+    "mean": 195.16655575095933,
+    "p50": 220.1215155,
+    "p95": 382.7305903,
+    "p99": 399.82833189
+  },
+  "kv_bytes_offloaded": 14129561600,
+  "kv_bytes_restored": 58720256,
+  "max_concurrency": 16,
+  "name": "real_l4",
+  "nvmeof_fell_back": false,
+  "offload_bandwidth_gib_s": 0.8772786458333334,
+  "output_tokens_per_s": 355.2,
+  "output_tokens_total": 5328,
+  "per_tier_hits": [
+    2048
+  ],
+  "prefix_cache_hit_rate": 0.7686974502440285,
+  "request_rate": 8.0,
+  "requested_tiers": [
+    "dram"
+  ],
+  "requests_attempted": 116,
+  "requests_completed": 116,
+  "requests_failed": 0,
+  "requests_measured": 116,
+  "restore_bandwidth_gib_s": 0.0036458333333333334,
+  "restore_service_gib_s": 1.5212498672325,
+  "run_id": "real_l4-dram_only-r8-c32768-kmedium-longctx_multiturn",
+  "slo": {
+    "tpot_ms": 120.0,
+    "ttft_ms": 4000.0
+  },
+  "tier_chain": "dram_only",
+  "tpot_ms": {
+    "count": 116.0,
+    "max": 259.56856558064516,
+    "mean": 195.00775388423384,
+    "p50": 223.06928058030198,
+    "p95": 243.6887189919355,
+    "p99": 247.2052603707275
+  },
+  "trace": "traces/longctx_multiturn.jsonl",
+  "trace_sha256": "3494c28288b559669595d10ed47a79d5f2bf8a82bbfada8d74e6c917da21b58f",
+  "ttft_ms": {
+    "count": 116.0,
+    "max": 64236.53564,
+    "mean": 29340.121571051724,
+    "p50": 28091.426748,
+    "p95": 61476.04901,
+    "p99": 63805.96177005
+  },
+  "wall_clock_s": 90.22161359898746,
+  "warmup_requests": 9,
+  "warmup_s": 1.0,
+  "window_s": 15.0
+}

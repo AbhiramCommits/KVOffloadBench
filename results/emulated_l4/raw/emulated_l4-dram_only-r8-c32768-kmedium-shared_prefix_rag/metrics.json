@@ -1,0 +1,79 @@
+{
+  "active_tiers": [
+    "dram"
+  ],
+  "capacity_label": "medium",
+  "context_tokens": 32768,
+  "duration_s": 15.0,
+  "e2e_ms": {
+    "count": 116.0,
+    "max": 8724.495681,
+    "mean": 4702.232116491379,
+    "p50": 4715.953595000001,
+    "p95": 8022.14200875,
+    "p99": 8344.39193045
+  },
+  "engine_mode": "emulated",
+  "engine_selection_reason": "engine.mode='emulated' requested; tier I/O remains real",
+  "goodput_fraction_of_attempted": 0.5948275862068966,
+  "goodput_req_s": 4.6,
+  "goodput_requests": 69,
+  "itl_ms": {
+    "count": 7308.0,
+    "max": 70.415635,
+    "mean": 17.990650017651888,
+    "p50": 15.899539,
+    "p95": 26.815264399999997,
+    "p99": 36.89958618
+  },
+  "kv_bytes_offloaded": 0,
+  "kv_bytes_restored": 0,
+  "max_concurrency": 16,
+  "name": "emulated_l4",
+  "nvmeof_fell_back": false,
+  "offload_bandwidth_gib_s": 0.0,
+  "output_tokens_per_s": 494.93333333333334,
+  "output_tokens_total": 7424,
+  "per_tier_hits": [
+    104619
+  ],
+  "prefix_cache_hit_rate": 0.8807499326508621,
+  "request_rate": 8.0,
+  "requested_tiers": [
+    "dram"
+  ],
+  "requests_attempted": 116,
+  "requests_completed": 116,
+  "requests_failed": 0,
+  "requests_measured": 116,
+  "restore_bandwidth_gib_s": 0.0,
+  "restore_service_gib_s": 0.0,
+  "run_id": "emulated_l4-dram_only-r8-c32768-kmedium-shared_prefix_rag",
+  "slo": {
+    "tpot_ms": 120.0,
+    "ttft_ms": 4000.0
+  },
+  "tier_chain": "dram_only",
+  "tpot_ms": {
+    "count": 116.0,
+    "max": 20.445266825396825,
+    "mean": 17.990650017651888,
+    "p50": 18.157812984126984,
+    "p95": 19.574120126984127,
+    "p99": 19.927034972222224
+  },
+  "trace": "traces/shared_prefix_rag.jsonl",
+  "trace_sha256": "6033ee38c141df3158543bc21746bbd80a852e4b2fc406d3be5cdd6c0b126c61",
+  "ttft_ms": {
+    "count": 116.0,
+    "max": 7636.163312,
+    "mean": 3568.8211653793105,
+    "p50": 3594.453324,
+    "p95": 6946.112432499999,
+    "p99": 7280.653362999999
+  },
+  "wall_clock_s": 26.12887594103813,
+  "warmup_requests": 9,
+  "warmup_s": 1.0,
+  "window_s": 15.0
+}

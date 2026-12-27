@@ -1,0 +1,84 @@
+{
+  "active_tiers": [
+    "dram",
+    "nvme",
+    "remote_tcp"
+  ],
+  "capacity_label": "small",
+  "context_tokens": 16384,
+  "duration_s": 15.0,
+  "e2e_ms": {
+    "count": 58.0,
+    "max": 10070.723876,
+    "mean": 5353.740928189655,
+    "p50": 5856.2363865,
+    "p95": 9095.2685681,
+    "p99": 10043.13738194
+  },
+  "engine_mode": "real",
+  "engine_selection_reason": "CUDA + vLLM available; LMCacheMPConnector, L2 via lmcache",
+  "goodput_fraction_of_attempted": 0.8448275862068966,
+  "goodput_req_s": 3.2666666666666666,
+  "goodput_requests": 49,
+  "itl_ms": {
+    "count": 2598.0,
+    "max": 257.797435,
+    "mean": 71.62042265050039,
+    "p50": 23.0991505,
+    "p95": 230.39336749999998,
+    "p99": 256.03005398
+  },
+  "kv_bytes_offloaded": 1167065088,
+  "kv_bytes_restored": 29360128,
+  "max_concurrency": 16,
+  "name": "real_l4",
+  "nvmeof_fell_back": false,
+  "offload_bandwidth_gib_s": 0.0724609375,
+  "output_tokens_per_s": 177.06666666666666,
+  "output_tokens_total": 2656,
+  "per_tier_hits": [
+    256,
+    768
+  ],
+  "prefix_cache_hit_rate": 0.8228885135135136,
+  "request_rate": 4.0,
+  "requested_tiers": [
+    "dram",
+    "nvme",
+    "remote_tcp"
+  ],
+  "requests_attempted": 58,
+  "requests_completed": 58,
+  "requests_failed": 0,
+  "requests_measured": 58,
+  "restore_bandwidth_gib_s": 0.0018229166666666667,
+  "restore_service_gib_s": 2.747813863844413,
+  "run_id": "real_l4-dram_nvme_remote_tcp-r4-c16384-ksmall-longctx_multiturn",
+  "slo": {
+    "tpot_ms": 120.0,
+    "ttft_ms": 4000.0
+  },
+  "tier_chain": "dram_nvme_remote_tcp",
+  "tpot_ms": {
+    "count": 58.0,
+    "max": 127.51379996774193,
+    "mean": 71.90144153117521,
+    "p50": 86.9423313548387,
+    "p95": 113.18772739532253,
+    "p99": 121.58942294290323
+  },
+  "trace": "traces/longctx_multiturn.jsonl",
+  "trace_sha256": "3494c28288b559669595d10ed47a79d5f2bf8a82bbfada8d74e6c917da21b58f",
+  "ttft_ms": {
+    "count": 58.0,
+    "max": 4676.220623,
+    "mean": 2145.6399273965517,
+    "p50": 1837.2997835,
+    "p95": 4299.0140325,
+    "p99": 4576.09964306
+  },
+  "wall_clock_s": 27.55185927002458,
+  "warmup_requests": 4,
+  "warmup_s": 1.0,
+  "window_s": 15.0
+}

@@ -1,0 +1,187 @@
+{
+  "active_tiers": [
+    "dram"
+  ],
+  "engine": {
+    "blocks_offloaded": 0,
+    "blocks_restored": 0,
+    "bytes_offloaded": 0,
+    "bytes_restored": 0,
+    "calibration": {
+      "calibration_id": "20261227T181429Z",
+      "decode_ms_per_token": 14.7940815,
+      "device": "cuda",
+      "engine": "vllm",
+      "gpus": [
+        {
+          "compute_capability": "8.9",
+          "index": 0,
+          "name": "NVIDIA L4",
+          "total_memory_bytes": 23661248512
+        }
+      ],
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "notes": "Single requests on an idle vLLM engine. prefill_ms_per_token is the slope of median TTFT over prompt length; decode_ms_per_token is the median token gap.",
+      "prefill_ms_per_token": 0.11003112818431067,
+      "repeats": 5,
+      "ttft_ms_by_prompt_tokens": {
+        "16384": 1363.0062590236776,
+        "2048": 126.72644795384258,
+        "30000": 3166.028006002307,
+        "8192": 578.9171070209704
+      }
+    },
+    "decode_blocks_put": 464,
+    "decode_compute_s": 109.8312610559988,
+    "engine": "emulated",
+    "mode": "emulated",
+    "mode_selection_reason": "engine.mode='emulated' requested; tier I/O remains real",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "model_shape": {
+      "block_tokens": 16,
+      "bytes_per_block": 458752,
+      "bytes_per_token": 28672,
+      "dtype": "bfloat16",
+      "head_dim": 128,
+      "kv_heads": 2,
+      "layers": 28,
+      "tensor_parallel": 1
+    },
+    "prefill_compute_s": 7.603591082048602,
+    "prefix_cache_hit_rate": 0.854559536637931,
+    "prompt_blocks_hit": 25377,
+    "prompt_blocks_looked_up": 29696,
+    "prompt_blocks_missed": 4319,
+    "requests": 116,
+    "restored_bytes": 11641749504,
+    "storage_io_s": 6.1609610949999984,
+    "store": {
+      "counters": {
+        "drops": 0,
+        "gets": 29696,
+        "lookup_hits": 0,
+        "lookup_misses": 0,
+        "lookup_restore_bytes": 0,
+        "lookup_restore_seconds": 0.0,
+        "lookups": 0,
+        "offload_bytes": 0,
+        "offload_ops": 0,
+        "promotion_skips": 0,
+        "promotions": 0,
+        "puts": 4783,
+        "restore_bytes": 0,
+        "restore_ops": 0,
+        "restore_seconds": 0.0
+      },
+      "hit_distribution": [
+        25377
+      ],
+      "name": "emulated_l4-dram_only-r8-c4096-kmedium-shared_prefix_rag",
+      "resident_bytes": [
+        2381381632
+      ],
+      "tiers": [
+        {
+          "block_bytes": 524288,
+          "bytes_read": 11641749504,
+          "bytes_written": 2194210816,
+          "capacity_bytes": 2506096640,
+          "direct_io_requested": true,
+          "errors": 0,
+          "evictions": 0,
+          "gets": 29696,
+          "hit_rate": 0.854559536637931,
+          "hits": 25377,
+          "io_mode": "pinned-dram",
+          "misses": 4319,
+          "puts": 4783,
+          "queue_depth": 8,
+          "read_latency_us": {
+            "count": 29696.0,
+            "max": 20682.186,
+            "mean": 76.81088756061423,
+            "p50": 37.216499999999996,
+            "p95": 147.02224999999999,
+            "p99": 1214.243649999998
+          },
+          "resident_bytes": 2381381632,
+          "tier": "dram",
+          "write_latency_us": {
+            "count": 4783.0,
+            "max": 18117.408,
+            "mean": 354.19208634748065,
+            "p50": 289.277,
+            "p95": 809.7717999999996,
+            "p99": 2037.016060000015
+          }
+        }
+      ]
+    },
+    "tokens_generated": 7424
+  },
+  "requested_tiers": [
+    "dram"
+  ],
+  "store": {
+    "counters": {
+      "drops": 0,
+      "gets": 29696,
+      "lookup_hits": 0,
+      "lookup_misses": 0,
+      "lookup_restore_bytes": 0,
+      "lookup_restore_seconds": 0.0,
+      "lookups": 0,
+      "offload_bytes": 0,
+      "offload_ops": 0,
+      "promotion_skips": 0,
+      "promotions": 0,
+      "puts": 4783,
+      "restore_bytes": 0,
+      "restore_ops": 0,
+      "restore_seconds": 0.0
+    },
+    "hit_distribution": [
+      25377
+    ],
+    "name": "emulated_l4-dram_only-r8-c4096-kmedium-shared_prefix_rag",
+    "resident_bytes": [
+      2381381632
+    ],
+    "tiers": [
+      {
+        "block_bytes": 524288,
+        "bytes_read": 11641749504,
+        "bytes_written": 2194210816,
+        "capacity_bytes": 2506096640,
+        "direct_io_requested": true,
+        "errors": 0,
+        "evictions": 0,
+        "gets": 29696,
+        "hit_rate": 0.854559536637931,
+        "hits": 25377,
+        "io_mode": "pinned-dram",
+        "misses": 4319,
+        "puts": 4783,
+        "queue_depth": 8,
+        "read_latency_us": {
+          "count": 29696.0,
+          "max": 20682.186,
+          "mean": 76.81088756061423,
+          "p50": 37.216499999999996,
+          "p95": 147.02224999999999,
+          "p99": 1214.243649999998
+        },
+        "resident_bytes": 2381381632,
+        "tier": "dram",
+        "write_latency_us": {
+          "count": 4783.0,
+          "max": 18117.408,
+          "mean": 354.19208634748065,
+          "p50": 289.277,
+          "p95": 809.7717999999996,
+          "p99": 2037.016060000015
+        }
+      }
+    ]
+  }
+}

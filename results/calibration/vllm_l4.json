@@ -1,0 +1,24 @@
+{
+  "calibration_id": "20261227T181429Z",
+  "decode_ms_per_token": 14.7940815,
+  "device": "cuda",
+  "engine": "vllm",
+  "gpus": [
+    {
+      "compute_capability": "8.9",
+      "index": 0,
+      "name": "NVIDIA L4",
+      "total_memory_bytes": 23661248512
+    }
+  ],
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "notes": "Single requests on an idle vLLM engine. prefill_ms_per_token is the slope of median TTFT over prompt length; decode_ms_per_token is the median token gap.",
+  "prefill_ms_per_token": 0.11003112818431067,
+  "repeats": 5,
+  "ttft_ms_by_prompt_tokens": {
+    "16384": 1363.0062590236776,
+    "2048": 126.72644795384258,
+    "30000": 3166.028006002307,
+    "8192": 578.9171070209704
+  }
+}

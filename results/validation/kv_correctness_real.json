@@ -1,0 +1,480 @@
+{
+  "every_reload_pass_restored_kv": true,
+  "gpu": [
+    {
+      "compute_capability": "8.9",
+      "index": 0,
+      "name": "NVIDIA L4",
+      "total_memory_bytes": 23661248512
+    }
+  ],
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "output_tokens_each": 64,
+  "prompt_tokens_each": 8256,
+  "prompts": 12,
+  "results": {
+    "no_offload": {
+      "from_gpu_cache": {
+        "bytes_offloaded_from_gpu": 0,
+        "bytes_restored_to_gpu": 0,
+        "cached_prompt_tokens": 98304,
+        "first_difference_at": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "identical_sequences": 12,
+        "l2_load_requests": {},
+        "prompt_tokens": 99072,
+        "sequences": 12,
+        "tokens": 768,
+        "tokens_before_first_difference": 768
+      },
+      "recomputed": {
+        "first_difference_at": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "identical_sequences": 12,
+        "sequences": 12,
+        "tokens": 768,
+        "tokens_before_first_difference": 768
+      }
+    },
+    "nvme_file": {
+      "connector": "lmcache",
+      "empty_cache": {
+        "bytes_offloaded_from_gpu": 2818572288,
+        "bytes_restored_to_gpu": 0,
+        "cached_prompt_tokens": 0,
+        "l2_load_requests": {
+          "nvme": 0
+        },
+        "prompt_tokens": 99072,
+        "vs_recomputed": {
+          "first_difference_at": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "identical_sequences": 12,
+          "sequences": 12,
+          "tokens": 768,
+          "tokens_before_first_difference": 768
+        }
+      },
+      "from_host_memory": {
+        "bytes_offloaded_from_gpu": 0,
+        "bytes_restored_to_gpu": 2818572288,
+        "cached_prompt_tokens": 98304,
+        "l2_load_requests": {
+          "nvme": 0
+        },
+        "prompt_tokens": 99072,
+        "vs_gpu_cache": {
+          "first_difference_at": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "identical_sequences": 12,
+          "sequences": 12,
+          "tokens": 768,
+          "tokens_before_first_difference": 768
+        },
+        "vs_recomputed": {
+          "first_difference_at": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "identical_sequences": 12,
+          "sequences": 12,
+          "tokens": 768,
+          "tokens_before_first_difference": 768
+        }
+      },
+      "from_lower_tier": {
+        "bytes_offloaded_from_gpu": 0,
+        "bytes_restored_to_gpu": 2818572288,
+        "cached_prompt_tokens": 98304,
+        "l2_load_requests": {
+          "nvme": 12
+        },
+        "prompt_tokens": 99072,
+        "vs_gpu_cache": {
+          "first_difference_at": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "identical_sequences": 12,
+          "sequences": 12,
+          "tokens": 768,
+          "tokens_before_first_difference": 768
+        },
+        "vs_recomputed": {
+          "first_difference_at": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "identical_sequences": 12,
+          "sequences": 12,
+          "tokens": 768,
+          "tokens_before_first_difference": 768
+        }
+      },
+      "tiers": [
+        "dram",
+        "nvme"
+      ]
+    },
+    "nvme_nixl": {
+      "connector": "nixl",
+      "empty_cache": {
+        "bytes_offloaded_from_gpu": 2818572288,
+        "bytes_restored_to_gpu": 0,
+        "cached_prompt_tokens": 0,
+        "l2_load_requests": {
+          "nvme": 0
+        },
+        "prompt_tokens": 99072,
+        "vs_recomputed": {
+          "first_difference_at": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "identical_sequences": 12,
+          "sequences": 12,
+          "tokens": 768,
+          "tokens_before_first_difference": 768
+        }
+      },
+      "from_host_memory": {
+        "bytes_offloaded_from_gpu": 0,
+        "bytes_restored_to_gpu": 2818572288,
+        "cached_prompt_tokens": 98304,
+        "l2_load_requests": {
+          "nvme": 0
+        },
+        "prompt_tokens": 99072,
+        "vs_gpu_cache": {
+          "first_difference_at": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "identical_sequences": 12,
+          "sequences": 12,
+          "tokens": 768,
+          "tokens_before_first_difference": 768
+        },
+        "vs_recomputed": {
+          "first_difference_at": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "identical_sequences": 12,
+          "sequences": 12,
+          "tokens": 768,
+          "tokens_before_first_difference": 768
+        }
+      },
+      "from_lower_tier": {
+        "bytes_offloaded_from_gpu": 0,
+        "bytes_restored_to_gpu": 2818572288,
+        "cached_prompt_tokens": 98304,
+        "l2_load_requests": {
+          "nvme": 12
+        },
+        "prompt_tokens": 99072,
+        "vs_gpu_cache": {
+          "first_difference_at": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "identical_sequences": 12,
+          "sequences": 12,
+          "tokens": 768,
+          "tokens_before_first_difference": 768
+        },
+        "vs_recomputed": {
+          "first_difference_at": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "identical_sequences": 12,
+          "sequences": 12,
+          "tokens": 768,
+          "tokens_before_first_difference": 768
+        }
+      },
+      "tiers": [
+        "dram",
+        "nvme"
+      ]
+    },
+    "remote_tcp": {
+      "connector": "lmcache",
+      "empty_cache": {
+        "bytes_offloaded_from_gpu": 2818572288,
+        "bytes_restored_to_gpu": 0,
+        "cached_prompt_tokens": 0,
+        "l2_load_requests": {
+          "remote_tcp": 0
+        },
+        "prompt_tokens": 99072,
+        "vs_recomputed": {
+          "first_difference_at": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "identical_sequences": 12,
+          "sequences": 12,
+          "tokens": 768,
+          "tokens_before_first_difference": 768
+        }
+      },
+      "from_host_memory": {
+        "bytes_offloaded_from_gpu": 0,
+        "bytes_restored_to_gpu": 2818572288,
+        "cached_prompt_tokens": 98304,
+        "l2_load_requests": {
+          "remote_tcp": 0
+        },
+        "prompt_tokens": 99072,
+        "vs_gpu_cache": {
+          "first_difference_at": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "identical_sequences": 12,
+          "sequences": 12,
+          "tokens": 768,
+          "tokens_before_first_difference": 768
+        },
+        "vs_recomputed": {
+          "first_difference_at": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "identical_sequences": 12,
+          "sequences": 12,
+          "tokens": 768,
+          "tokens_before_first_difference": 768
+        }
+      },
+      "from_lower_tier": {
+        "bytes_offloaded_from_gpu": 0,
+        "bytes_restored_to_gpu": 2818572288,
+        "cached_prompt_tokens": 98304,
+        "l2_load_requests": {
+          "remote_tcp": 12
+        },
+        "prompt_tokens": 99072,
+        "vs_gpu_cache": {
+          "first_difference_at": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "identical_sequences": 12,
+          "sequences": 12,
+          "tokens": 768,
+          "tokens_before_first_difference": 768
+        },
+        "vs_recomputed": {
+          "first_difference_at": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "identical_sequences": 12,
+          "sequences": 12,
+          "tokens": 768,
+          "tokens_before_first_difference": 768
+        }
+      },
+      "tiers": [
+        "dram",
+        "remote_tcp"
+      ]
+    }
+  },
+  "timestamp_utc": "2026-12-27T18:21:38.499748+00:00",
+  "versions": {
+    "kvoffloadbench": "0.1.0",
+    "lmcache": "0.6.0rc2",
+    "matplotlib": "3.11.2",
+    "nixl": "1.5.2",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "prometheus-client": "0.22.0",
+    "pyarrow": "27.0.0",
+    "torch": "2.14.0+cu132",
+    "transformers": "5.27.0",
+    "vllm": "0.36.0"
+  }
+}

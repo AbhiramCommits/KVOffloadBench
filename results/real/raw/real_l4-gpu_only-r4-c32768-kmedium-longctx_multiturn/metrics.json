@@ -1,0 +1,73 @@
+{
+  "active_tiers": [],
+  "capacity_label": "medium",
+  "context_tokens": 32768,
+  "duration_s": 15.0,
+  "e2e_ms": {
+    "count": 58.0,
+    "max": 29340.755805,
+    "mean": 19267.6442017069,
+    "p50": 20648.0968325,
+    "p95": 27804.2889415,
+    "p99": 29112.441849000003
+  },
+  "engine_mode": "real",
+  "engine_selection_reason": "CUDA + vLLM available; no offload",
+  "goodput_fraction_of_attempted": 0.034482758620689655,
+  "goodput_req_s": 0.13333333333333333,
+  "goodput_requests": 2,
+  "itl_ms": {
+    "count": 2598.0,
+    "max": 419.521518,
+    "mean": 193.44316234488068,
+    "p50": 233.536558,
+    "p95": 383.99504314999996,
+    "p99": 405.16921077999996
+  },
+  "kv_bytes_offloaded": 0,
+  "kv_bytes_restored": 0,
+  "max_concurrency": 16,
+  "name": "real_l4",
+  "nvmeof_fell_back": false,
+  "offload_bandwidth_gib_s": 0.0,
+  "output_tokens_per_s": 177.06666666666666,
+  "output_tokens_total": 2656,
+  "per_tier_hits": [],
+  "prefix_cache_hit_rate": 0.7642777241453286,
+  "request_rate": 4.0,
+  "requested_tiers": [],
+  "requests_attempted": 58,
+  "requests_completed": 58,
+  "requests_failed": 0,
+  "requests_measured": 58,
+  "restore_bandwidth_gib_s": 0.0,
+  "restore_service_gib_s": 0.0,
+  "run_id": "real_l4-gpu_only-r4-c32768-kmedium-longctx_multiturn",
+  "slo": {
+    "tpot_ms": 120.0,
+    "ttft_ms": 4000.0
+  },
+  "tier_chain": "gpu_only",
+  "tpot_ms": {
+    "count": 58.0,
+    "max": 250.13230641935485,
+    "mean": 193.88892969440923,
+    "p50": 223.54119231880577,
+    "p95": 245.04137549131775,
+    "p99": 249.80291868064515
+  },
+  "trace": "traces/longctx_multiturn.jsonl",
+  "trace_sha256": "3494c28288b559669595d10ed47a79d5f2bf8a82bbfada8d74e6c917da21b58f",
+  "ttft_ms": {
+    "count": 58.0,
+    "max": 24012.478944,
+    "mean": 10602.724619431034,
+    "p50": 9783.6569015,
+    "p95": 22550.651747399996,
+    "p99": 23706.82842198
+  },
+  "wall_clock_s": 42.31186803599121,
+  "warmup_requests": 4,
+  "warmup_s": 1.0,
+  "window_s": 15.0
+}

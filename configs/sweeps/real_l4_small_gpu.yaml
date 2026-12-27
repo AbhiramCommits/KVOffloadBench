@@ -1,9 +1,6 @@
 # real_l4.yaml with a GPU cache of 1 GiB (37,449 tokens) instead of 4 GiB.
-#
-# The 4 GiB cache keeps every shared prefix of these traces, so lower tiers
-# have nothing to win there. This sweep forces reusable KV off the GPU.
 name: real_l4_small_gpu
-description: Offload under GPU cache pressure, vLLM + LMCache on an NVIDIA L4.
+description: vLLM + LMCache on an NVIDIA L4 with a small GPU cache.
 drop_caches: false
 
 engine:
@@ -73,7 +70,6 @@ axes:
   trace: [longctx_multiturn, agent_react, shared_prefix_rag]
 
 include:
-  # 24 runs: does offload beat recomputing once the GPU cache is too small?
   - tier_chain: [gpu_only, dram_only, dram_nvme, dram_nvme_remote_tcp]
     request_rate: [1, 2, 4]
     context_tokens: [4096, 16384]

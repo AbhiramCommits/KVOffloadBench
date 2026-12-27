@@ -1,0 +1,29 @@
+{
+  "active_tiers": [],
+  "engine": {
+    "cached_prompt_tokens": 164992,
+    "connector": "lmcache",
+    "engine": "vllm",
+    "lmcache_command": null,
+    "mode": "real",
+    "mode_selection_reason": "CUDA + vLLM available; no offload",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "model_shape": {
+      "block_tokens": 16,
+      "bytes_per_block": 458752,
+      "bytes_per_token": 28672,
+      "dtype": "bfloat16",
+      "head_dim": 128,
+      "kv_heads": 2,
+      "layers": 28,
+      "tensor_parallel": 1
+    },
+    "prefix_cache_hit_rate": 0.8391927083333334,
+    "prompt_tokens": 196608,
+    "requests": 15,
+    "store": null,
+    "tokens_generated": 688
+  },
+  "requested_tiers": [],
+  "store": null
+}

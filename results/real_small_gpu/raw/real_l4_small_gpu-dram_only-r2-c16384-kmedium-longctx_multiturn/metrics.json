@@ -1,0 +1,79 @@
+{
+  "active_tiers": [
+    "dram"
+  ],
+  "capacity_label": "medium",
+  "context_tokens": 16384,
+  "duration_s": 15.0,
+  "e2e_ms": {
+    "count": 23.0,
+    "max": 2236.184252,
+    "mean": 1314.8529046086956,
+    "p50": 1238.474146,
+    "p95": 2088.8436521999997,
+    "p99": 2205.7980200800002
+  },
+  "engine_mode": "real",
+  "engine_selection_reason": "CUDA + vLLM available; LMCacheMPConnector, L2 via lmcache",
+  "goodput_fraction_of_attempted": 1.0,
+  "goodput_req_s": 1.5333333333333334,
+  "goodput_requests": 23,
+  "itl_ms": {
+    "count": 1033.0,
+    "max": 219.989672,
+    "mean": 22.815967813165535,
+    "p50": 16.281141,
+    "p95": 79.9753589999998,
+    "p99": 189.57342403999934
+  },
+  "kv_bytes_offloaded": 1423966208,
+  "kv_bytes_restored": 22020096,
+  "max_concurrency": 16,
+  "name": "real_l4_small_gpu",
+  "nvmeof_fell_back": false,
+  "offload_bandwidth_gib_s": 0.08841145833333333,
+  "output_tokens_per_s": 70.4,
+  "output_tokens_total": 1056,
+  "per_tier_hits": [
+    768
+  ],
+  "prefix_cache_hit_rate": 0.8433277027027027,
+  "request_rate": 2.0,
+  "requested_tiers": [
+    "dram"
+  ],
+  "requests_attempted": 23,
+  "requests_completed": 23,
+  "requests_failed": 0,
+  "requests_measured": 23,
+  "restore_bandwidth_gib_s": 0.0013671875,
+  "restore_service_gib_s": 5.193542269063274,
+  "run_id": "real_l4_small_gpu-dram_only-r2-c16384-kmedium-longctx_multiturn",
+  "slo": {
+    "tpot_ms": 120.0,
+    "ttft_ms": 4000.0
+  },
+  "tier_chain": "dram_only",
+  "tpot_ms": {
+    "count": 23.0,
+    "max": 40.420291170212764,
+    "mean": 22.60228195973698,
+    "p50": 21.058218838709678,
+    "p95": 33.345869201509956,
+    "p99": 38.90306696510639
+  },
+  "trace": "traces/longctx_multiturn.jsonl",
+  "trace_sha256": "3494c28288b559669595d10ed47a79d5f2bf8a82bbfada8d74e6c917da21b58f",
+  "ttft_ms": {
+    "count": 23.0,
+    "max": 717.313466,
+    "mean": 290.1183502173913,
+    "p50": 211.468217,
+    "p95": 550.4820301,
+    "p99": 680.7391627400001
+  },
+  "wall_clock_s": 22.39558303699596,
+  "warmup_requests": 3,
+  "warmup_s": 1.0,
+  "window_s": 15.0
+}

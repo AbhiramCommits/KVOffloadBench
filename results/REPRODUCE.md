@@ -1,6 +1,6 @@
 # How the committed results were made
 
-## vLLM on an NVIDIA L4: `results/real`, `results/emulated_l4`
+## vLLM on an NVIDIA L4: `results/real`, `results/real_repeat`, `results/real_small_gpu`, `results/emulated_l4`
 
 December 27, 2026, on a rented L4 (24 GB) with the `vllm/vllm-openai:v0.36.0` image and LMCache 0.6.0rc2. The commands are in [docs/RUNBOOK.md](../docs/RUNBOOK.md).
 

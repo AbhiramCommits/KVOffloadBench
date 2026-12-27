@@ -1,0 +1,79 @@
+{
+  "active_tiers": [
+    "dram"
+  ],
+  "capacity_label": "medium",
+  "context_tokens": 32768,
+  "duration_s": 15.0,
+  "e2e_ms": {
+    "count": 58.0,
+    "max": 4479.048707,
+    "mean": 2094.860641862069,
+    "p50": 1854.2943380000002,
+    "p95": 4073.0032960500002,
+    "p99": 4419.2976077
+  },
+  "engine_mode": "emulated",
+  "engine_selection_reason": "engine.mode='emulated' requested; tier I/O remains real",
+  "goodput_fraction_of_attempted": 1.0,
+  "goodput_req_s": 3.8666666666666667,
+  "goodput_requests": 58,
+  "itl_ms": {
+    "count": 2598.0,
+    "max": 37.768273,
+    "mean": 16.531845616243263,
+    "p50": 15.61909,
+    "p95": 23.21979385,
+    "p99": 28.82225437000004
+  },
+  "kv_bytes_offloaded": 0,
+  "kv_bytes_restored": 0,
+  "max_concurrency": 16,
+  "name": "emulated_l4",
+  "nvmeof_fell_back": false,
+  "offload_bandwidth_gib_s": 0.0,
+  "output_tokens_per_s": 177.06666666666666,
+  "output_tokens_total": 2656,
+  "per_tier_hits": [
+    49680
+  ],
+  "prefix_cache_hit_rate": 0.7610294117647058,
+  "request_rate": 4.0,
+  "requested_tiers": [
+    "dram"
+  ],
+  "requests_attempted": 58,
+  "requests_completed": 58,
+  "requests_failed": 0,
+  "requests_measured": 58,
+  "restore_bandwidth_gib_s": 0.0,
+  "restore_service_gib_s": 0.0,
+  "run_id": "emulated_l4-dram_only-r4-c32768-kmedium-longctx_multiturn",
+  "slo": {
+    "tpot_ms": 120.0,
+    "ttft_ms": 4000.0
+  },
+  "tier_chain": "dram_only",
+  "tpot_ms": {
+    "count": 58.0,
+    "max": 17.40337170212766,
+    "mean": 16.514505987636642,
+    "p50": 16.61185144680851,
+    "p95": 17.241013966197666,
+    "p99": 17.389242874772037
+  },
+  "trace": "traces/longctx_multiturn.jsonl",
+  "trace_sha256": "3494c28288b559669595d10ed47a79d5f2bf8a82bbfada8d74e6c917da21b58f",
+  "ttft_ms": {
+    "count": 58.0,
+    "max": 3851.008585,
+    "mean": 1354.3479709827586,
+    "p50": 1089.215834,
+    "p95": 3060.5577969999995,
+    "p99": 3747.22491217
+  },
+  "wall_clock_s": 20.3479581780266,
+  "warmup_requests": 4,
+  "warmup_s": 1.0,
+  "window_s": 15.0
+}

@@ -1,0 +1,73 @@
+{
+  "active_tiers": [],
+  "capacity_label": "medium",
+  "context_tokens": 32768,
+  "duration_s": 15.0,
+  "e2e_ms": {
+    "count": 23.0,
+    "max": 7847.549113,
+    "mean": 4303.187069043479,
+    "p50": 4294.358785,
+    "p95": 7570.7633725,
+    "p99": 7792.899228480001
+  },
+  "engine_mode": "real",
+  "engine_selection_reason": "CUDA + vLLM available; no offload",
+  "goodput_fraction_of_attempted": 0.8260869565217391,
+  "goodput_req_s": 1.2666666666666666,
+  "goodput_requests": 19,
+  "itl_ms": {
+    "count": 1033.0,
+    "max": 340.227697,
+    "mean": 72.87429332042595,
+    "p50": 21.873267,
+    "p95": 305.1329574,
+    "p99": 333.6736308
+  },
+  "kv_bytes_offloaded": 0,
+  "kv_bytes_restored": 0,
+  "max_concurrency": 16,
+  "name": "real_l4",
+  "nvmeof_fell_back": false,
+  "offload_bandwidth_gib_s": 0.0,
+  "output_tokens_per_s": 70.4,
+  "output_tokens_total": 1056,
+  "per_tier_hits": [],
+  "prefix_cache_hit_rate": 0.7764319762444323,
+  "request_rate": 2.0,
+  "requested_tiers": [],
+  "requests_attempted": 23,
+  "requests_completed": 23,
+  "requests_failed": 0,
+  "requests_measured": 23,
+  "restore_bandwidth_gib_s": 0.0,
+  "restore_service_gib_s": 0.0,
+  "run_id": "real_l4-gpu_only-r2-c32768-kmedium-longctx_multiturn",
+  "slo": {
+    "tpot_ms": 120.0,
+    "ttft_ms": 4000.0
+  },
+  "tier_chain": "gpu_only",
+  "tpot_ms": {
+    "count": 23.0,
+    "max": 214.05698216129034,
+    "mean": 76.33852013946237,
+    "p50": 79.641571,
+    "p95": 152.8876932341798,
+    "p99": 200.92235224451622
+  },
+  "trace": "traces/longctx_multiturn.jsonl",
+  "trace_sha256": "3494c28288b559669595d10ed47a79d5f2bf8a82bbfada8d74e6c917da21b58f",
+  "ttft_ms": {
+    "count": 23.0,
+    "max": 1906.015265,
+    "mean": 1030.180764695652,
+    "p50": 1033.717023,
+    "p95": 1819.0331897,
+    "p99": 1886.91140572
+  },
+  "wall_clock_s": 20.079656172951218,
+  "warmup_requests": 3,
+  "warmup_s": 1.0,
+  "window_s": 15.0
+}
