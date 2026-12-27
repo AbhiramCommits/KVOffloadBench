@@ -1,0 +1,81 @@
+# real_l4.yaml with a GPU cache of 1 GiB (37,449 tokens) instead of 4 GiB.
+#
+# The 4 GiB cache keeps every shared prefix of these traces, so lower tiers
+# have nothing to win there. This sweep forces reusable KV off the GPU.
+name: real_l4_small_gpu
+description: Offload under GPU cache pressure, vLLM + LMCache on an NVIDIA L4.
+drop_caches: false
+
+engine:
+  mode: real
+  model: Qwen/Qwen2.5-1.5B-Instruct
+  max_model_len: 32768
+  connector: lmcache
+  gpu_kv_cache_mib: 1024
+  model_shape:
+    layers: 28
+    kv_heads: 2
+    head_dim: 128
+    dtype: bfloat16
+    block_tokens: 16
+
+slo:
+  ttft_ms: 4000
+  tpot_ms: 120
+
+workload_defaults:
+  max_concurrency: 16
+  duration_s: 15
+  warmup_s: 1.0
+  seed: 2024
+
+chains:
+  gpu_only: []                    # vLLM's own prefix cache, no LMCache
+  dram_only:
+    - kind: dram
+      capacity_mib: "${kv_cache_capacity_mib}"
+      block_size_kib: 512
+  dram_nvme:
+    - kind: dram
+      capacity_mib: "${kv_cache_capacity_mib}"
+      block_size_kib: 512
+    - kind: nvme
+      capacity_mib: 4780
+      block_size_kib: 512
+      path: results/cache/sweep/nvme.bin
+      queue_depth: 8
+  dram_nvme_remote_tcp:
+    - kind: dram
+      capacity_mib: "${kv_cache_capacity_mib}"
+      block_size_kib: 512
+    - kind: nvme
+      capacity_mib: 2390
+      block_size_kib: 512
+      path: results/cache/sweep/nvme.bin
+      queue_depth: 8
+    - kind: remote_tcp
+      capacity_mib: 9560
+      block_size_kib: 512
+      endpoint: 127.0.0.1:6390
+      queue_depth: 8
+      extra:
+        target_path: results/cache/sweep/target.bin
+        target_capacity_mib: 9560
+
+axes:
+  tier_chain: [gpu_only, dram_only, dram_nvme, dram_nvme_remote_tcp]
+  request_rate: [1, 2, 4, 8]
+  context_tokens: [4096, 16384, 32768]
+  kv_cache_capacity_mib:
+    small: 300
+    medium: 2390
+    large: 9560
+  trace: [longctx_multiturn, agent_react, shared_prefix_rag]
+
+include:
+  # 24 runs: does offload beat recomputing once the GPU cache is too small?
+  - tier_chain: [gpu_only, dram_only, dram_nvme, dram_nvme_remote_tcp]
+    request_rate: [1, 2, 4]
+    context_tokens: [4096, 16384]
+    kv_cache_capacity_mib: [medium]
+    trace: [longctx_multiturn]
