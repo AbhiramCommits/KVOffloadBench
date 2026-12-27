@@ -9,7 +9,7 @@ present. `nvmeof_block` therefore has no microbenchmark rows.
 ## 1. Environment
 
 ```bash
-cd /Users/abhiramkasireddi/KVOffloadBench
+cd KVOffloadBench
 /opt/homebrew/bin/python3.11 -m venv .venv
 .venv/bin/python -m pip install --upgrade pip setuptools wheel
 .venv/bin/python -m pip install -e ".[dev]"

@@ -11,7 +11,6 @@
   ],
   "device_errors": [],
   "dtype": "float32",
-  "hostname": "Abhirams-MacBook-Air.local",
   "model": "gpt2",
   "model_parameters": 124439808,
   "notes": "Measured with torch.inference_mode() on this host. Prefill is measured on a 1024-token sequence and applied linearly per token; decode is measured with a growing KV cache. These timings drive the emulated engine's sleeps; tier I/O is measured separately and is real.",
