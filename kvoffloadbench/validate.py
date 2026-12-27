@@ -21,7 +21,6 @@ import json
 import logging
 import math
 import os
-import socket
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -369,7 +368,6 @@ async def run_validation(
         ) + int(tiered_result.get("promoted_read_mismatches", 0))
         validation: dict[str, Any] = {
             "timestamp_utc": datetime.now(UTC).isoformat(),
-            "hostname": socket.gethostname(),
             "mode": "emulated",
             "engine": engine_cfg.model,
             "model_shape": shape.to_dict(),

@@ -178,7 +178,7 @@ class EngineConfig:
     dtype: str = "auto"
     gpu_memory_utilization: float = 0.9
     max_num_seqs: int = 128
-    nixl_agent_config: dict[str, Any] = field(default_factory=dict)
+    gpu_kv_cache_mib: int | None = None
 
     def __post_init__(self) -> None:
         if self.mode not in ENGINE_MODES:
@@ -198,6 +198,8 @@ class EngineConfig:
             raise ConfigError("engine.max_model_len must be an integer >= 128")
         if not 0.0 < self.gpu_memory_utilization <= 1.0:
             raise ConfigError("engine.gpu_memory_utilization must be in (0, 1]")
+        if self.gpu_kv_cache_mib is not None and self.gpu_kv_cache_mib <= 0:
+            raise ConfigError("engine.gpu_kv_cache_mib must be > 0")
         if self.mode == "real" and self.connector == "none":
             raise ConfigError("engine.mode='real' requires connector 'lmcache' or 'nixl'")
 
@@ -383,7 +385,7 @@ def _build_engine(raw: Mapping[str, Any] | None, where: str) -> EngineConfig:
         "dtype",
         "gpu_memory_utilization",
         "max_num_seqs",
-        "nixl_agent_config",
+        "gpu_kv_cache_mib",
     }
     _check_keys(raw, allowed, where)
     shape_raw = raw.get("model_shape") or {}
@@ -401,9 +403,7 @@ def _build_engine(raw: Mapping[str, Any] | None, where: str) -> EngineConfig:
     shape = ModelShape(**shape_raw)
     if "tensor_parallel" in raw and "tensor_parallel" not in shape_raw:
         shape = dataclasses.replace(shape, tensor_parallel=int(raw["tensor_parallel"]))
-    nixl_cfg = raw.get("nixl_agent_config") or {}
-    if not isinstance(nixl_cfg, dict):
-        raise ConfigError(f"{where}.nixl_agent_config must be a mapping")
+    gpu_kv = raw.get("gpu_kv_cache_mib")
     return EngineConfig(
         mode=str(raw.get("mode", "auto")),
         model=str(raw.get("model", "gpt2")),
@@ -415,7 +415,7 @@ def _build_engine(raw: Mapping[str, Any] | None, where: str) -> EngineConfig:
         dtype=str(raw.get("dtype", "auto")),
         gpu_memory_utilization=float(raw.get("gpu_memory_utilization", 0.9)),
         max_num_seqs=int(raw.get("max_num_seqs", 128)),
-        nixl_agent_config=nixl_cfg,
+        gpu_kv_cache_mib=int(gpu_kv) if gpu_kv is not None else None,
     )
 
 

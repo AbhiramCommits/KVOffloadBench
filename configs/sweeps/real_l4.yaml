@@ -1,0 +1,96 @@
+# The main.yaml matrix on real vLLM + LMCache (one NVIDIA L4, 24 GB).
+#
+# Same traces, rates, contexts and SLO as main.yaml. This model needs 28,672
+# bytes of KV per token instead of the 6,144 main.yaml declares, so every tier
+# is 4.67x larger and holds the same number of tokens. dram is LMCache's L1,
+# nvme a directory on local disk, remote_tcp a Redis reached over TCP.
+name: real_l4
+description: The main.yaml matrix on vLLM + LMCache with an NVIDIA L4.
+drop_caches: false
+
+engine:
+  mode: real
+  model: Qwen/Qwen2.5-1.5B-Instruct
+  max_model_len: 32768
+  connector: lmcache
+  gpu_kv_cache_mib: 4096
+  model_shape:
+    layers: 28
+    kv_heads: 2
+    head_dim: 128
+    dtype: bfloat16
+    block_tokens: 16
+
+slo:
+  ttft_ms: 4000
+  tpot_ms: 120
+
+workload_defaults:
+  max_concurrency: 16
+  duration_s: 15
+  warmup_s: 1.0
+  seed: 2024
+
+chains:
+  dram_only:
+    - kind: dram
+      capacity_mib: "${kv_cache_capacity_mib}"
+      block_size_kib: 512
+  dram_nvme:
+    - kind: dram
+      capacity_mib: "${kv_cache_capacity_mib}"
+      block_size_kib: 512
+    - kind: nvme
+      capacity_mib: 4780
+      block_size_kib: 512
+      path: results/cache/sweep/nvme.bin
+      queue_depth: 8
+  dram_nvme_remote_tcp:
+    - kind: dram
+      capacity_mib: "${kv_cache_capacity_mib}"
+      block_size_kib: 512
+    - kind: nvme
+      capacity_mib: 2390
+      block_size_kib: 512
+      path: results/cache/sweep/nvme.bin
+      queue_depth: 8
+    - kind: remote_tcp
+      capacity_mib: 9560
+      block_size_kib: 512
+      endpoint: 127.0.0.1:6390
+      queue_depth: 8
+      extra:
+        target_path: results/cache/sweep/target.bin
+        target_capacity_mib: 9560
+
+axes:
+  tier_chain: [dram_only, dram_nvme, dram_nvme_remote_tcp]
+  request_rate: [1, 2, 4, 8]
+  context_tokens: [4096, 16384, 32768]
+  kv_cache_capacity_mib:
+    small: 300
+    medium: 2390
+    large: 9560
+  trace: [longctx_multiturn, agent_react, shared_prefix_rag]
+
+include:
+  # 36 runs: tier chain x rate x context with a medium cache, long-context trace.
+  - tier_chain: [dram_only, dram_nvme, dram_nvme_remote_tcp]
+    request_rate: [1, 2, 4, 8]
+    context_tokens: [4096, 16384, 32768]
+    kv_cache_capacity_mib: [medium]
+    trace: [longctx_multiturn]
+
+  # 8 runs: cache capacity axis (small forces heavy offload, large avoids it).
+  - tier_chain: [dram_nvme, dram_nvme_remote_tcp]
+    request_rate: [4]
+    context_tokens: [16384]
+    kv_cache_capacity_mib: [small, large]
+    trace: [longctx_multiturn]
+
+  # 24 runs: trace axis (agent ReAct and shared-prefix RAG) across chains/rates.
+  - tier_chain: [dram_only, dram_nvme, dram_nvme_remote_tcp]
+    request_rate: [2, 8]
+    context_tokens: [4096, 32768]
+    kv_cache_capacity_mib: [medium]
+    trace: [agent_react, shared_prefix_rag]

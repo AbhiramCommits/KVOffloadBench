@@ -24,6 +24,8 @@ from rich.console import Console
 from rich.table import Table
 
 from kvoffloadbench.config import RunConfig, load_sweep
+from kvoffloadbench.engines.factory import build_engine
+from kvoffloadbench.engines.vllm_lmcache import VLLMEngine
 from kvoffloadbench.harness.replay import run_replay
 
 log = logging.getLogger(__name__)
@@ -141,6 +143,44 @@ def _drop_caches() -> bool:
         return False
 
 
+def engine_key(run: RunConfig) -> str:
+    """Runs with equal keys can share one vLLM engine and LMCache server."""
+    return json.dumps([run.engine.to_dict(), [t.to_dict() for t in run.tiers]], sort_keys=True)
+
+
+class _Engines:
+    """Keeps one real engine alive across points; restarts it when tiers change.
+
+    Starting vLLM takes far longer than a measured window. Runs stay isolated
+    through ``begin_run``: caches are reset and every key gets a new salt.
+    """
+
+    def __init__(self) -> None:
+        self._engine: VLLMEngine | None = None
+        self._key = ""
+
+    async def replay(self, run: RunConfig, out_root: Path) -> None:
+        if run.engine.mode != "real":
+            await run_replay(run, out_root=out_root)
+            return
+        key = engine_key(run)
+        if self._engine is None or key != self._key:
+            await self.close()
+            engine = await build_engine(run.engine, None, run.run_id(), list(run.tiers))
+            assert isinstance(engine, VLLMEngine)
+            self._engine, self._key = engine, key
+        try:
+            await run_replay(run, out_root=out_root, shared_engine=self._engine)
+        except Exception:
+            await self.close()  # do not reuse an engine a failed run may have broken
+            raise
+
+    async def close(self) -> None:
+        engine, self._engine = self._engine, None
+        if engine is not None:
+            await engine.close()
+
+
 def _print_plan(runs: list[RunConfig]) -> None:
     table = Table(title=f"Sweep plan ({len(runs)} runs)")
     for col in ("run_id", "trace", "rate", "context", "cache"):
@@ -179,6 +219,11 @@ def run_sweep(
     total = len(runs)
     sweep_t0 = time.perf_counter()
     failures: list[dict[str, Any]] = []
+    engines = _Engines()
+    # One event loop for the whole sweep: a shared vLLM engine is bound to it.
+    runner = asyncio.Runner()
+    # Points that share a real engine run back to back (stable sort).
+    runs = sorted(runs, key=engine_key) if runs[0].engine.mode == "real" else runs
     for i, run in enumerate(runs, start=1):
         rid = run.run_id()
         outdir = raw / rid
@@ -194,7 +239,7 @@ def run_sweep(
         )
         run_t0 = time.perf_counter()
         try:
-            asyncio.run(run_replay(run, out_root=raw))
+            runner.run(engines.replay(run, raw))
         except Exception as exc:
             log.exception("run %s failed", rid)
             failures.append({"run_id": rid, "error": f"{type(exc).__name__}: {exc}"})
@@ -204,6 +249,8 @@ def run_sweep(
         console.print(f"[dim]  point wall clock {time.perf_counter() - run_t0:.1f}s[/dim]")
         if drop:
             _drop_caches()
+    with runner:
+        runner.run(engines.close())
     frame = build_index(results_root)
     if failures:
         (Path(results_root) / "sweep_failures.json").write_text(

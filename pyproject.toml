@@ -32,9 +32,8 @@ dependencies = [
 
 [project.optional-dependencies]
 gpu = [
-  "vllm>=0.6.3",
-  "lmcache>=0.2.5",
-  "nixl>=0.2 ; python_version >= '3.9'",
+  "vllm==0.36.0",
+  "lmcache[nixl]==0.5.9",
 ]
 dev = [
   "pytest>=8.0",
@@ -89,8 +88,6 @@ ignore = ["E501", "B008", "SIM108", "RUF012"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["B011", "SIM117"]
-"kvoffloadbench/engines/vllm_lmcache.py" = ["F401"]
-"kvoffloadbench/engines/nixl.py" = ["F401"]
 
 [tool.mypy]
 python_version = "3.11"

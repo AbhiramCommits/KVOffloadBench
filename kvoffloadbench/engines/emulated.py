@@ -22,7 +22,6 @@ import json
 import logging
 import platform
 import random
-import socket
 import sys
 import threading
 import time
@@ -38,6 +37,7 @@ from kvoffloadbench.engines.base import (
     GenerationRequest,
     TokenEvent,
 )
+from kvoffloadbench.engines.tokens import PromptBuilder
 from kvoffloadbench.tiers.tiered_store import TieredKVStore
 
 log = logging.getLogger(__name__)
@@ -162,7 +162,6 @@ def calibrate(
     payload: dict[str, Any] = {
         "calibration_id": datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ"),
         "timestamp_utc": datetime.now(UTC).isoformat(),
-        "hostname": socket.gethostname(),
         "platform": platform.platform(),
         "model": model_name,
         "model_parameters": sum(p.numel() for p in model.parameters()),
@@ -260,10 +259,8 @@ class EmulatedEngine:
                 f"emulated engine needs a real tokenizer for {cfg.model!r}: "
                 f"{type(exc).__name__}: {exc}"
             ) from exc
-        filler = self._tokenizer.encode(" the", add_special_tokens=False)
-        self._filler = filler or [220]
-        self._vocab_size = int(getattr(self._tokenizer, "vocab_size", 50257) or 50257)
-        self._group_streams: dict[str, list[int]] = {}
+        self._prompts = PromptBuilder(self._tokenizer)
+        self._vocab_size = self._prompts.vocab_size
         self._payload_cache: OrderedDict[str, bytes] = OrderedDict()
         self._stats_lock = threading.Lock()
         self._requests = 0
@@ -287,38 +284,6 @@ class EmulatedEngine:
     @property
     def bytes_per_block(self) -> int:
         return self.shape.bytes_per_block
-
-    def _tokenize(self, req: GenerationRequest) -> list[int]:
-        raw = self._tokenizer.encode(req.text, add_special_tokens=False)
-        ids = [int(token) for token in raw]
-        target = req.prompt_tokens or len(ids)
-        if len(ids) >= target:
-            return ids[:target]
-        group = req.prefix_group or req.request_id
-        return ids + self._group_filler(group, target - len(ids))
-
-    def _group_filler(self, group: str, count: int) -> list[int]:
-        """Deterministic per-group token stream used to reach the target length.
-
-        Requests in the same prefix group receive the same stream, so extending
-        a conversation preserves an exact token prefix; different groups never
-        share filler. The stream is generated once per group and cycled.
-        """
-        stream = self._group_streams.get(group)
-        if stream is None:
-            low = 1000
-            span = max(1, self._vocab_size - low)
-            stream = [
-                low
-                + int.from_bytes(
-                    hashlib.sha256(f"{group}:{i}".encode()).digest()[:4], "big"
-                )
-                % span
-                for i in range(2048)
-            ]
-            self._group_streams[group] = stream
-        reps = count // len(stream) + 1
-        return (stream * reps)[:count]
 
     def _payload(self, block_id: str, nbytes: int) -> bytes:
         cached = self._payload_cache.get(block_id)
@@ -360,7 +325,7 @@ class EmulatedEngine:
     # -- generation ---------------------------------------------------------
 
     async def generate(self, req: GenerationRequest) -> AsyncIterator[TokenEvent]:
-        token_ids = self._tokenize(req)
+        token_ids = self._prompts.build(req)
         prefill_t0 = time.perf_counter()
         looked_up, hits, misses, restored, io_s = await asyncio.to_thread(
             self._prefill_sync, token_ids

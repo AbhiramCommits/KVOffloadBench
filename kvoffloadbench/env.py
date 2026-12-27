@@ -16,7 +16,6 @@ import mmap
 import os
 import platform
 import shutil
-import socket
 import subprocess
 import sys
 import tempfile
@@ -246,13 +245,11 @@ def fingerprint(repo: Path | None = None, include_pip_freeze: bool = True) -> di
     freeze_sha, freeze_count = _pip_freeze() if include_pip_freeze else (None, 0)
     return {
         "timestamp_utc": datetime.now(UTC).isoformat(),
-        "hostname": socket.gethostname(),
         "platform": platform.platform(),
         "system": platform.system(),
         "kernel": platform.release(),
         "machine": platform.machine(),
         "python_version": platform.python_version(),
-        "python_executable": sys.executable,
         "cpu_model": _cpu_model(),
         "cpu_count_physical": physical,
         "cpu_count_logical": logical,

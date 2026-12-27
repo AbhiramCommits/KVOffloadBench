@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 
 RESULTS = Path("results")
@@ -39,8 +40,8 @@ def _ceilings() -> dict[str, dict[str, Any]]:
         near = group[group["block_kib"].isin([64, 256])]
         if near.empty:
             near = group
-        best_bw = near.iloc[int(near["gib_s"].to_numpy().argmax())]
-        best_iops = near.iloc[int(near["iops"].to_numpy().argmax())]
+        best_bw = near.iloc[int(np.argmax(near["gib_s"].to_numpy()))]
+        best_iops = near.iloc[int(np.argmax(near["iops"].to_numpy()))]
         out[str(tier)] = {
             "ceiling_read_gib_s": float(best_bw["gib_s"]),
             "ceiling_read_iops": float(best_iops["iops"]),

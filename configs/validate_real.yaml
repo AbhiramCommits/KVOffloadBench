@@ -1,0 +1,33 @@
+# GPU checks: `kvoffloadbench validate-real` and `kvoffloadbench calibrate-real`.
+trace: traces/shared_prefix_rag.jsonl
+prompts: 12        # one per prefix group
+prompt_tokens: 8192
+max_tokens: 64
+
+engine:
+  mode: real
+  model: Qwen/Qwen2.5-1.5B-Instruct
+  max_model_len: 32768
+  gpu_kv_cache_mib: 4096
+
+cases:
+  - name: nvme_file
+    connector: lmcache
+    tiers:
+      - {kind: dram, capacity_mib: 8192}
+      - {kind: nvme, capacity_mib: 8192, path: unused}
+  - name: nvme_nixl
+    connector: nixl
+    tiers:
+      - {kind: dram, capacity_mib: 8192}
+      - {kind: nvme, capacity_mib: 8192, path: unused}
+  - name: remote_tcp
+    connector: lmcache
+    tiers:
+      - {kind: dram, capacity_mib: 8192}
+      - {kind: remote_tcp, capacity_mib: 8192, endpoint: "127.0.0.1:6390"}
+
+calibration:
+  prompt_tokens: [2048, 8192, 16384, 30000]
+  repeats: 5
+  output_tokens: 33

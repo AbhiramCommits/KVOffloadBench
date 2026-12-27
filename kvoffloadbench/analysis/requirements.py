@@ -20,6 +20,7 @@ import math
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 
 RESULTS = Path("results")
@@ -149,7 +150,7 @@ def build_requirements(results_root: str | Path = RESULTS) -> pd.DataFrame:
                         & (measured["request_rate"] == rate)
                     ]
                     if not subset.empty:
-                        row = subset.iloc[int(subset["best_restore"].to_numpy().argmax())]
+                        row = subset.iloc[int(np.argmax(subset["best_restore"].to_numpy()))]
                         best_restore = float(row["best_restore"])
                         best_tier = str(row["tier_chain"])
                 required = req_bw if scope != "local" else req_bw_after_compute
