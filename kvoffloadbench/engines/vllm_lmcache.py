@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import os
 import time
 from collections.abc import AsyncIterator
 from pathlib import Path
@@ -74,6 +75,9 @@ class VLLMEngine:
                 "vLLM engine requires CUDA; no CUDA device is visible. "
                 "Use mode='emulated' or run on a GPU host."
             )
+        # Reading the GPU's name for the manifest starts CUDA here, and a forked
+        # engine process cannot start it again.
+        os.environ.setdefault("VLLM_WORKER_MULTIPROC_METHOD", "spawn")
         try:
             from transformers import AutoTokenizer
             from vllm.config import KVTransferConfig
