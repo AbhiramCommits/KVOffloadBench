@@ -73,14 +73,15 @@ def test_store_stats_only_counts_the_window() -> None:
     assert total(after, "lmcache_mp_transfer_phase_bytes_total") == 350 + 999
 
 
-def test_prompts_reach_the_target_and_only_share_within_a_group() -> None:
+def test_requests_of_a_group_share_their_context_even_when_the_text_differs() -> None:
     build = PromptBuilder(WordTokenizer()).build
     short = build(GenerationRequest("a", "one two", prompt_tokens=300, prefix_group="g"))
-    longer = build(GenerationRequest("b", "one two", prompt_tokens=900, prefix_group="g"))
+    longer = build(GenerationRequest("b", "a much longer turn", prompt_tokens=900, prefix_group="g"))
     other = build(GenerationRequest("c", "one two", prompt_tokens=900, prefix_group="h"))
     assert (len(short), len(longer)) == (300, 900)
-    assert longer[:300] == short
-    assert other[2:] != longer[2:]
+    assert longer[:298] == short[:298]
+    assert longer[-4:] == [1, 4, 6, 4]
+    assert other[:298] != short[:298]
 
 
 def test_real_and_emulated_sweeps_cover_the_same_cells() -> None:

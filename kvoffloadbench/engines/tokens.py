@@ -15,9 +15,11 @@ from kvoffloadbench.engines.base import GenerationRequest
 class PromptBuilder:
     """Tokenise a request and extend it to its target prompt length.
 
-    Requests in the same prefix group are extended with the same stream, so a
-    longer turn keeps the shorter one as an exact token prefix; different
-    groups never share padding.
+    The padding stands for the context a group shares (document, history), so it
+    comes first and the request's own text last. Two requests of one group share
+    a prefix as long as the shorter one's padding; different groups share none.
+    With the padding last, any change in the text would shift every token after
+    it and nothing could be reused.
     """
 
     def __init__(self, tokenizer: Any) -> None:
@@ -30,7 +32,7 @@ class PromptBuilder:
         target = req.prompt_tokens or len(ids)
         if len(ids) >= target:
             return ids[:target]
-        return ids + self._filler(req.prefix_group or req.request_id, target - len(ids))
+        return self._filler(req.prefix_group or req.request_id, target - len(ids)) + ids
 
     def _filler(self, group: str, count: int) -> list[int]:
         stream = self._group_streams.get(group)
